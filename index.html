@@ -129,133 +129,145 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);tran
 .tsvg{width:24px;height:24px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
 .tsvg.lk{stroke:var(--ink3);}
 .sarr{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--ink3);margin-top:5px;}
-/* NAMES CARD */
-#v-names{min-height:100vh;position:relative;z-index:1;overflow:hidden;}
-#v-names .rbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 14px 14px;min-height:calc(100vh - 76px);}
-.nctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:-2px 0 14px;}
-.nseg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surf);box-shadow:0 2px 10px var(--sh);}
-.nseg-btn{border:none;background:transparent;color:var(--ink3);padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+/* NAMES HUB & DUOLINGO LEARNING MODULE */
+.visually-hidden:where(:not(:focus-within,:active)){position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;white-space:nowrap!important;}
+:where(a:any-link,button,input,select,[tabindex="0"]):focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;}
+
+/* Tactile 3D Duolingo-style pressable buttons matching Mithi Dua palette */
+.btn-3d{border-bottom:4px solid rgba(0,0,0,.22);transition:transform .08s ease-out,border-bottom-width .08s ease-out,background-color .18s ease,opacity .18s ease;}
+.btn-3d:not(:disabled):active{border-bottom-width:1px;}
+@media(prefers-reduced-motion:no-preference){
+  .btn-3d:not(:disabled):active{transform:translateY(3px);}
+}
+
+@keyframes gentle-bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+@keyframes gentle-shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.shake-once{animation:gentle-shake .28s ease-in-out;}
+@media(prefers-reduced-motion:reduce){.shake-once{animation:none;}}
+
+/* Dashboard upgraded 99 Names card */
+.dash-names-card{margin:14px 14px 0;background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 2px 10px var(--sh);cursor:pointer;position:relative;overflow:hidden;transition:border-color .2s,transform .15s;}
+.dash-names-card:hover{border-color:var(--gold);}
+.dash-names-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.dash-names-badge{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--teal);font-weight:700;padding:4px 10px;border-radius:99px;background:var(--teal-l);white-space:nowrap;}
+.dash-names-bar{height:5px;border-radius:99px;background:var(--surf2);border:1px solid var(--border);overflow:hidden;margin-top:12px;}
+.dash-names-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .6s ease;}
+
+#v-names{min-height:100vh;position:relative;z-index:1;padding-bottom:36px;}
+.nhub-wrap{width:100%;max-width:680px;margin:0 auto;padding:4px 14px 24px;display:flex;flex-direction:column;gap:14px;}
+.nctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:2px;}
+.nseg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surf);box-shadow:0 2px 10px var(--sh);max-width:100%;overflow-x:auto;}
+.nseg-btn{border:none;background:transparent;color:var(--ink3);padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;min-height:38px;}
 .nseg-btn.act{background:var(--ink);color:var(--bg);}
 .dk .nseg-btn.act{background:var(--gold);color:#1a1d2e;}
-.nsort{border:1px solid var(--border);background:var(--surf);color:var(--ink2);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.nsort{border:1px solid var(--border);background:var(--surf);color:var(--ink2);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;min-height:38px;}
 .nsort.act{background:var(--gold-l);color:var(--gold);border-color:var(--gold);}
-.nmode-views{width:100%;max-width:540px;}
-.ncard-view,.nlist-view{display:none;}
-#v-names.card-mode .ncard-view,#v-names.list-mode .nlist-view{display:block;}
-.nlist-view{width:100%;max-width:540px;}
-.nlist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:1px;}
-/* The data block below was accidentally copied into this style block; keep it inert. */
-/*
-const NAMES=[
-{n:1,a:"الله",t:"Allah",e:"The God",b:"আল্লাহ, প্রভু।"},
-{n:2,a:"الرحمن",t:"Ar-Rahman",e:"The Most Gracious, The Entirely Merciful",b:"সবচাইতে দয়ালু, কল্যাণময়, করুণাময়।"},
-{n:3,a:"الرحيم",t:"Ar-Rahim",e:"The Especially Merciful",b:"সচাইতে ক্ষমাশীল।"},
-{n:4,a:"الملك",t:"Al-Malik",e:"The King and Owner of Dominion",b:"অধিপতি।"},
-{n:5,a:"القدوس",t:"Al-Quddus",e:"The Absolutely Pure and Perfect",b:"পূতপবিত্র, নিখুঁত।"},
-{n:6,a:"السلام",t:"As-Salam",e:"The Source of Peace",b:"শান্তি এবং নিরাপত্তার উৎস, ত্রাণকর্তা।"},
-{n:7,a:"المؤمن",t:"Al-Mumin",e:"The Granter of Security and Faith",b:"জামিনদার, সত্য ঘোষণাকারী।"},
-{n:8,a:"المهيمن",t:"Al-Muhaymin",e:"The Guardian, The Witness, The Overseer",b:"অভিভাবক, প্রতিপালক।"},
-{n:9,a:"العزيز",t:"Al-Aziz",e:"The Almighty, The All-Powerful",b:"সর্বশক্তিমান, সবচেয়ে সম্মানিত।"},
-{n:10,a:"الجبار",t:"Al-Jabbar",e:"The Compeller, The Restorer",b:"দুর্নিবার, সমু”চ, মহিমান্বিত।"},
-{n:11,a:"المتكبر",t:"Al-Mutakabbir",e:"The Supreme in Glory, The Rightfully Proud",b:"সৃষ্টিকর্তা।"},
-{n:12,a:"الخالق",t:"Al-Khaliq",e:"The Creator, The Maker",b:"বিবর্ধনকারী, নির্মাণকর্তা, পরিকল্পনাকারী।"},
-{n:13,a:"البارئ",t:"Al-Bari",e:"The Originator, The Inventor",b:"আকৃতিদানকারী।"},
-{n:14,a:"المصور",t:"Al-Musawwir",e:"The Fashioner, The Shaper",b:"পুনঃমার্জনাকারী।"},
-{n:15,a:"الغفار",t:"Al-Ghaffar",e:"The Constant Forgiver, The Great Forgiver",b:"দমনকারী।"},
-{n:16,a:"القهار",t:"Al-Qahhar",e:"The Subduer, The Ever-Dominating",b:"¯’াপনকারী。"},
-{n:17,a:"الوهاب",t:"Al-Wahhab",e:"The Giver of Gifts, The Bestower",b:"আর-রজ্জাক।। অর্থ : রিজিকদাতা।"},
-{n:18,a:"الرزاق",t:"Ar-Razzaq",e:"The Ever-Providing, The Constant Provider",b:"প্রারম্ভকারী, বিজয়দানকারী।"},
-{n:19,a:"الفتاح",t:"Al-Fattah",e:"The Opener, The Judge",b:"সর্বজ্ঞানী, সর্বদর্শী।"},
-{n:20,a:"العليم",t:"Al-Alim",e:"The All-Knowing, The Omniscient",b:"নিয়ন্ত্রণকারী, সরলপথ প্রদর্শনকারী।"},
-{n:21,a:"القابض",t:"Al-Qabid",e:"The Withholder, The Restrainer",b:"প্রসারণকারী।"},
-{n:22,a:"الباسط",t:"Al-Basit",e:"The Extender, The Expander",b:"(অবিশ্বাসীদের) অপমানকারী।"},
-{n:23,a:"الخافض",t:"Al-Khafid",e:"The Reducer, The Abaser",b:"উন্নীতকারী।"},
-{n:24,a:"الرافع",t:"Ar-Rafi",e:"The Exalter, The Elevator",b:"সম্মানপ্রদানকারী।"},
-{n:25,a:"المعز",t:"Al-Muiz",e:"The Honourer, The Bestower of Honor",b:"সম্মানহরণকারী।"},
-{n:26,a:"المذل",t:"Al-Mudill",e:"The Dishonourer, The Humiliator",b:"সর্বশ্রোতা।"},
-{n:27,a:"السميع",t:"As-Sami",e:"The All-Hearing",b:"সর্বদ্রষ্টা।"},
-{n:28,a:"البصير",t:"Al-Basir",e:"The All-Seeing",b:"বিচারপতি।"},
-{n:29,a:"الحكم",t:"Al-Hakam",e:"The Judge, The Giver of Justice",b:"নিখুঁত।"},
-{n:30,a:"العدل",t:"Al-Adl",e:"The Utterly Just",b:"অমায়িক।"},
-{n:31,a:"اللطيف",t:"Al-Latif",e:"The Most Gentle, The Subtle One",b:"সম্যক অবগত।"},
-{n:32,a:"الخبير",t:"Al-Khabir",e:"The All-Aware, The All-Acquainted",b:"ধৈর্যবান, প্রশ্রয়দাতা।"},
-{n:33,a:"الحليم",t:"Al-Halim",e:"The Most Forbearing",b:"সুমহান।"},
-{n:34,a:"العظيم",t:"Al-Azim",e:"The Magnificent, The Supreme",b:"মার্জনাকারী।"},
-{n:35,a:"الغفور",t:"Al-Ghafur",e:"The Forgiving, The Exceedingly Forgiving",b:"সুবিবেচক।"},
-{n:36,a:"الشكور",t:"Ash-Shakur",e:"The Most Appreciative",b:"মহীয়ান।"},
-{n:37,a:"العلي",t:"Al-Ali",e:"The Most High, The Exalted",b:"সুমহান।"},
-{n:38,a:"الكبير",t:"Al-Kabir",e:"The Greatest, The Most Grand",b:"সংরক্ষণকারী।"},
-{n:39,a:"الحفيظ",t:"Al-Hafiz",e:"The Preserver, The All-Heedful",b:"লালনপালনকারী।"},
-{n:40,a:"المقيت",t:"Al-Muqit",e:"The Nourisher, The All-Powerful Maintainer",b:"মীমাংসাকারী।"},
-{n:41,a:"الحسيب",t:"Al-Hasib",e:"The Reckoner",b:"গৌরবান্বিত।"},
-{n:42,a:"الجليل",t:"Al-Jalil",e:"The Majestic",b:"উদার, অকৃপণ।"},
-{n:43,a:"الكريم",t:"Al-Karim",e:"The Most Generous, The Most Noble",b:"সদা জাগ্রত, অতন্দ্র পর্যবেক্ষণকারী।"},
-{n:44,a:"الرقيب",t:"Ar-Raqib",e:"The Watchful, The All-Watchful",b:"সাড়া দানকারী, উত্তরদাতা।"},
-{n:45,a:"المجيب",t:"Al-Mujib",e:"The Responsive, The Answerer",b:"অসীম, সর্বত্র বিরাজমান।"},
-{n:46,a:"الواسع",t:"Al-Wasi",e:"The All-Encompassing, the Boundless",b:"সুবিজ্ঞ, সুদক্ষ।"},
-{n:47,a:"الحكيم",t:"Al-Hakim",e:"The All-Wise",b:"স্নেহশীল।"},
-{n:48,a:"الودود",t:"Al-Wadud",e:"The Most Loving",b:"মহিমান্বিত।"},
-{n:49,a:"المجيد",t:"Al-Majid",e:"The All-Glorious, The Ever-Majestic",b:"পুনরুত্থানকারী।"},
-{n:50,a:"الباعث",t:"Al-Baith",e:"The Resurrector, The Infuser of New Life",b:"সাক্ষ্যদানকারী।"},
-{n:51,a:"الشهيد",t:"As-Shahid",e:"The All-Witnessing",b:"প্রকৃত সত্য।"},
-{n:52,a:"الحق",t:"Al-Haq",e:"The Absolute Truth",b:"সহায় প্রদানকারী, আ¯’াভাজন, উকিল।"},
-{n:53,a:"الوكيل",t:"Al-Wakil",e:"The Trustee, The Disposer of Affairs",b:"ক্ষমতাশালী।"},
-{n:54,a:"القوي",t:"Al-Qawi",e:"The All-Strong",b:"আল মাতীন সুদৃঢ়, সু¯ি’র।"},
-{n:55,a:"المتين",t:"Al-Matin",e:"The Firm, The Steadfast",b:"বন্ধু, সাহায্যকারী, শুভাকাক্সক্ষী।"},
-{n:56,a:"الولي",t:"Al-Wali",e:"The Protector, The Guardian",b:"সকল প্রশংসার দাবীদার, প্রশংসনীয়।"},
-{n:57,a:"الحميد",t:"Al-Hamid",e:"The Praiseworthy, The Most Praised",b:"বর্ণনাকারী, গণনাকারী।"},
-{n:58,a:"المحصي",t:"Al-Muhsi",e:"The All-Enumerating, The Counter",b:"অগ্রণী, প্রথম প্রবর্তক, সৃজনকর্তা।"},
-{n:59,a:"المبدئ",t:"Al-Mubdi",e:"The Originator, The Initiator",b:"পুন:প্রতিষ্ঠাকারী, পুনরূদ্ধারকারি।"},
-{n:60,a:"المعيد",t:"Al-Muid",e:"The Restorer, The Reviver",b:"জীবনদানকারী।"},
-{n:61,a:"المحيي",t:"Al-Muhyi",e:"The Giver of Life",b:"ধ্বংসকারী, মৃত্যু আনয়নকারী।"},
-{n:62,a:"المميت",t:"Al-Mumit",e:"The Taker of Life, The Causer of Death",b:"চিরঞ্জীব, যার কোনো শেষ নাই।"},
-{n:63,a:"الحي",t:"Al-Hayy",e:"The Ever-Living",b:"অভিভাবক, জীবিকানির্বাহ প্রদানকারী।"},
-{n:64,a:"القيوم",t:"Al-Qayyum",e:"The Sustainer, The Self-Subsisting",b:"পর্যবেক্ষক, চির¯’ায়ী।"},
-{n:65,a:"الواجد",t:"Al-Wajid",e:"The Ever-Wealthy, The Self-Sufficient",b:"সুপ্রসিদ্ধ।"},
-{n:66,a:"الماجد",t:"Al-Majid",e:"The Noble, The Generous",b:"এক, অনন্য, অদ্বিতীয়।"},
-{n:67,a:"الواحد",t:"Al-Wahid",e:"The One, The Indivisible",b:"চিরন্তন, অবিনশ্বর, নির্বিকল্প, সুনিপুণ, স্বয়ং সম্পূর্ণ।"},
-{n:68,a:"الأحد",t:"Al-Ahad",e:"The Unique, The Only One",b:"সর্বশক্তিমান।"},
-{n:69,a:"الصمد",t:"As-Samad",e:"The Self-Subsisting, The One Upon Whom All Depend",b:"প্রভাবশালী, সিদ্ধান্তগ্রহণকারী।"},
-{n:70,a:"القادر",t:"Al-Qadir",e:"The Omnipotent, The All-Able",b:"অগ্রগতিতে সহায়তা প্রদানকারী।"},
-{n:71,a:"المقتدر",t:"Al-Muqtadir",e:"The All-Powerful, The Dominant",b:"বিলম্বকারী।"},
-{n:72,a:"المقدم",t:"Al-Muqaddim",e:"The Expediter, The Promoter",b:"সর্বপ্রথম, যার কোনো শুরু নাই।"},
-{n:73,a:"المؤخر",t:"Al-Muakhkhir",e:"The Delayer, The Postponer",b:"সর্বশেষ, যার কোনো শেষ নাই।"},
-{n:74,a:"الأول",t:"Al-Awwal",e:"The First, The Pre-Existing",b:"সুস্পষ্ট, সুপ্রতীয়মান।"},
-{n:75,a:"الأخر",t:"Al-Akhir",e:"The Last, The Ever-Remaining",b:"লুকায়িত, অস্পষ্ট, অন্তর¯’ (যা কিছু দেখা যায় না)।"},
-{n:76,a:"الظاهر",t:"Az-Zahir",e:"The Manifest, The Highest",b:"সুরক্ষাকারী বন্ধু, অনুগ্রহকারী, বন্ধুত্বপূর্ণ প্রভু।"},
-{n:77,a:"الباطن",t:"Al-Batin",e:"The Hidden One, Knower of the Hidden",b:"সর্বো”চ মহিমান্বিত, সুউ”চ।"},
-{n:78,a:"الوالي",t:"Al-Wali",e:"The Sole Governor",b:"কল্যাণকারী।"},
-{n:79,a:"المتعالي",t:"Al-Mutali",e:"The Self-Exalted",b:"বিনম্র, সর্বদা আবর্তিতমান।"},
-{n:80,a:"البر",t:"Al-Barr",e:"The Source of All Goodness",b:"প্রতিফল প্রদানকারী।"},
-{n:81,a:"التواب",t:"At-Tawwab",e:"The Accepter of Repentance, The Ever-Relenting",b:"শাস্তি মউকুফকারী, গুনাহ ক্ষমাকারী।"},
-{n:82,a:"المنتقم",t:"Al-Muntaqim",e:"The Avenger",b:"সদয়, সমবেদনা প্রকাশকারী।"},
-{n:83,a:"العفو",t:"Al-Afuww",e:"The Pardoner",b:"মালিকুল মুলক।"},
-{n:84,a:"الرؤوف",t:"Ar-Rauf",e:"The Most Kind",b:"জুল-জালালি ওয়াল ইকরাম。"},
-{n:85,a:"مالك الملك",t:"Malik-ul-Mulk",e:"Master of the Dominion, Owner of the Kingdom",b:"ন্যায়পরায়ণ, প্রতিদানকারী।"},
-{n:86,a:"ذو الجلال والإكرام",t:"Dhul-Jalal wal-Ikram",e:"Possessor of Glory and Honour",b:"একত্র আনয়নকারী, ঐক্য সাধনকারী।"},
-{n:87,a:"المقسط",t:"Al-Muqsit",e:"The Just One",b:"ঐশ্বর্যবান, স্বতন্ত্র।"},
-{n:88,a:"الجامع",t:"Al-Jami",e:"The Gatherer, the Uniter",b:"সমৃদ্ধকারী, উদ্ধারকারী।"},
-{n:89,a:"الغني",t:"Al-Ghani",e:"The Self-Sufficient, The Free of All Need",b:"প্রতিরোধকারী, রক্ষাকর্তা।"},
-{n:90,a:"المغني",t:"Al-Mughni",e:"The Enricher",b:"যন্ত্রণাদানকারী, উৎপীড়নকারী।"},
-{n:91,a:"المانع",t:"Al-Mani",e:"The Withholder",b:"অনুগ্রাহক, উপকর্তা, হিতকারী।"},
-{n:92,a:"الضار",t:"Ad-Darr",e:"The Creator of Harm",b:"আলো।"},
-{n:93,a:"النافع",t:"An-Nafi",e:"The Propitious, The Benefactor",b:"পথপ্রদর্শক।"},
-{n:94,a:"النور",t:"An-Nur",e:"The Light",b:"অতুলনীয়, অনিধগম্য।"},
-{n:95,a:"الهادي",t:"Al-Hadi",e:"The Guide",b:"অপরিবর্তনীয়, অনন্ত, অসীম, অক্ষয়।"},
-{n:96,a:"البديع",t:"Al-Badi",e:"The Incomparable Originator",b:"সবকিছুর উত্তরাধিকারী।"},
-{n:97,a:"الباقي",t:"Al-Baqi",e:"The Ever-LLasting",b:"সঠিক পথের নির্দেশক।"},
-{n:98,a:"الوارث",t:"Al-Warith",e:"The Inheritor",b:"ধৈর্যশীল।"},
-{n:99,a:"الرشيد",t:"Ar-Rashid",e:"The Guide to the Right Path",b:"সর্বশ্রেষ্ঠ, গৌরবান্বিত।"}
-]; */
-.nlist{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 180px);overflow:auto;padding-right:4px;}
-.nitem{appearance:none;-webkit-appearance:none;background:var(--surf);border:1px solid var(--border);border-radius:20px;padding:16px 16px 14px;box-shadow:0 2px 10px var(--sh);display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;width:100%;font:inherit;}
-.nitem-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.nmode-views{width:100%;}
+.npath-view,.ndrills-view,.ncard-view,.nlist-view{display:none;}
+#v-names.path-mode .npath-view,
+#v-names.drills-mode .ndrills-view,
+#v-names.card-mode .ncard-view,
+#v-names.list-mode .nlist-view{display:block;}
+
+/* Path Quick Actions */
+.nquick-row{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-bottom:14px;}
+@media(max-width:520px){.nquick-row{grid-template-columns:1fr;}}
+.nquick-card{background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:15px 16px;box-shadow:0 2px 10px var(--sh);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.nquick-title{font-size:13px;font-weight:600;color:var(--ink);}
+.nquick-sub{font-size:11px;color:var(--ink3);margin-top:3px;line-height:1.45;}
+.nbtn-teal{padding:9px 15px;border-radius:12px;border:none;border-bottom:3px solid #0e4a3d;background:var(--teal);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;min-height:40px;}
+.dk .nbtn-teal{color:#0d1f1c;border-bottom-color:#1f7a64;}
+.nbtn-gold{padding:9px 15px;border-radius:12px;border:none;border-bottom:3px solid #8a6219;background:var(--gold);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;min-height:40px;}
+.dk .nbtn-gold{color:#1a1d2e;border-bottom-color:#9e7b2a;}
+.nbtn-ghost{padding:8px 13px;border-radius:12px;border:1px solid var(--border);background:var(--surf);color:var(--ink2);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;min-height:38px;}
+.nbtn-ghost:hover{border-color:var(--gold);color:var(--ink);}
+
+/* Unit Cards & Winding Duolingo Path */
+.npath-units{display:flex;flex-direction:column;gap:18px;}
+.u-card{background:var(--surf);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 4px 18px var(--sh);}
+.u-head{padding:16px 18px;background:linear-gradient(135deg,var(--teal) 0%,#145447 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;}
+.u-head.gold-tone{background:linear-gradient(135deg,#9f7120 0%,#7d5614 100%);}
+.dk .u-head{background:linear-gradient(135deg,#17584a 0%,#113d35 100%);}
+.dk .u-head.gold-tone{background:linear-gradient(135deg,#7c591a 0%,#573d11 100%);}
+.u-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#f5e6c0;display:inline-flex;align-items:center;gap:8px;}
+.u-title{font-family:'Lora',serif;font-size:17px;font-weight:600;margin-top:3px;line-height:1.25;}
+.u-sub{font-size:11px;opacity:.88;margin-top:3px;}
+.u-gb{padding:8px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;min-height:36px;}
+.u-gb:hover{background:rgba(255,255,255,.24);}
+.u-bar{height:4px;background:var(--surf2);}
+.u-bar-fill{height:100%;background:var(--gold);transition:width .5s ease;}
+.u-nodes{padding:24px 16px 22px;display:flex;flex-direction:column;align-items:center;}
+.pnode-wrap{display:flex;flex-direction:column;align-items:center;}
+.pnode-shift{display:flex;flex-direction:column;align-items:center;}
+.pnode-callout{margin-bottom:7px;padding:4px 12px;border-radius:99px;background:var(--surf);border:2px solid var(--teal);color:var(--teal);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;box-shadow:0 2px 8px var(--sh);}
+@media(prefers-reduced-motion:no-preference){.pnode-callout{animation:gentle-bob 2.2s ease-in-out infinite;}}
+.pnode-btn{position:relative;width:68px;height:68px;border-radius:50%;border:none;border-bottom:5px solid rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;box-shadow:0 5px 16px var(--sh);transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-bottom-width .08s;}
+.pnode-btn.open{background:var(--teal);color:#fff;border-bottom-color:#0e4a3d;}
+.dk .pnode-btn.open{color:#0d1f1c;border-bottom-color:#1f7a64;}
+.pnode-btn.done{background:var(--teal);color:#fff;border-bottom-color:#0e4a3d;}
+.dk .pnode-btn.done{color:#0d1f1c;border-bottom-color:#1f7a64;}
+.pnode-btn.boss{background:var(--gold);color:#fff;border-bottom-color:#8a6219;}
+.dk .pnode-btn.boss{color:#1a1d2e;border-bottom-color:#9e7b2a;}
+.pnode-btn.locked{background:var(--surf2);color:var(--ink3);border:1px solid var(--border);border-bottom:4px solid var(--border);box-shadow:none;opacity:.72;}
+.pnode-btn:not(.locked):active{border-bottom-width:1px;transform:translateY(3px);}
+.pnode-count{position:absolute;top:-4px;right:-4px;padding:2px 6px;border-radius:99px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;}
+.pnode-lbl{margin-top:8px;text-align:center;max-width:230px;}
+.pnode-t{font-size:12px;font-weight:600;color:var(--ink);}
+.pnode-r{font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.35;}
+.pnode-line{width:2px;height:20px;background:var(--border);margin:4px auto;}
+
+/* Drills View */
+.drill-scope-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.drill-select{padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surf);color:var(--ink);font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;min-height:38px;}
+.drill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.drill-grid{grid-template-columns:1fr;}}
+.drill-card{background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 2px 10px var(--sh);display:flex;flex-direction:column;justify-content:space-between;gap:14px;}
+.drill-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.drill-ico{width:38px;height:38px;border-radius:12px;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.drill-ico.gold{background:var(--gold-l);color:var(--gold);}
+.drill-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 9px;border-radius:99px;background:var(--surf2);color:var(--ink2);}
+.drill-name{font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--ink);margin-top:8px;}
+.drill-desc{font-size:12px;color:var(--ink2);line-height:1.55;margin-top:4px;}
+
+/* Cards View (Preserved Swipe Card Deck) */
+.ncard-view .cstage{margin:0 auto;}
+.ncard-view .nprog{margin:12px auto 0;}
+.ncard-view .twrap{margin:12px auto 0;}
+.ncard-view .sarr{justify-content:center;}
+.card-audio-btn{margin-top:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surf2);color:var(--teal);font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:5px;position:relative;z-index:2;}
+.card-audio-btn:hover{border-color:var(--teal);}
+
+/* All 99 Directory + Mastery Quilt */
+.quilt-card{background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 2px 10px var(--sh);margin-bottom:14px;}
+.quilt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.quilt-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;}
+@media(max-width:480px){.quilt-grid{grid-template-columns:repeat(9,1fr);gap:4px;}}
+.qtile{aspect-ratio:1;border-radius:8px;border:1px solid var(--border);font-size:10px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s;}
+.qtile:hover{transform:scale(1.08);}
+.qtile.m0{background:var(--surf2);color:var(--ink3);}
+.qtile.m1{background:rgba(184,134,42,.2);border-color:rgba(184,134,42,.55);color:var(--ink);}
+.qtile.m2{background:rgba(184,134,42,.38);border-color:var(--gold);color:var(--ink);}
+.qtile.m3{background:rgba(26,107,90,.28);border-color:rgba(26,107,90,.6);color:var(--ink);}
+.qtile.m4{background:rgba(26,107,90,.55);border-color:var(--teal);color:#fff;}
+.qtile.m5{background:var(--teal);border-color:var(--teal);color:#fff;}
+.dk .qtile.m5{color:#0d1f1c;}
+
+.nsearch-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.nsearch-inp{flex:1;min-width:180px;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surf);color:var(--ink);font-size:13px;font-family:'DM Sans',sans-serif;min-height:40px;}
+.nlist-view{width:100%;}
+.nlist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.nlist{display:flex;flex-direction:column;gap:10px;}
+.nitem{appearance:none;-webkit-appearance:none;background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:15px 16px;box-shadow:0 2px 10px var(--sh);display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;width:100%;font:inherit;transition:border-color .18s;}
+.nitem:hover{border-color:var(--gold);}
+.nitem-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .nitem-num{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--teal);font-weight:700;white-space:nowrap;}
-.nitem-ar{font-family:'Amiri',serif;font-size:calc(22px * var(--fs-scale));line-height:1.7;direction:rtl;text-align:right;color:var(--ink);}
-.nitem-tr{font-size:calc(13px * var(--fs-scale));color:var(--teal);font-style:italic;line-height:1.6;}
-.nitem-mean{font-family:'Lora',serif;font-size:calc(14px * var(--fs-scale));color:var(--ink2);line-height:1.8;}
+.nitem-dots{display:inline-flex;align-items:center;gap:4px;}
+.nitem-dot{width:6px;height:6px;border-radius:50%;background:var(--border);}
+.nitem-dot.on{background:var(--teal);}
+.nitem-ar{font-family:'Amiri',serif;font-size:calc(25px * var(--fs-scale));line-height:1.7;direction:rtl;text-align:right;color:var(--ink);}
+.nitem-tr{font-size:calc(13px * var(--fs-scale));color:var(--teal);font-style:italic;line-height:1.5;font-weight:600;}
+.nitem-mean{font-family:'Lora',serif;font-size:calc(14px * var(--fs-scale));color:var(--ink2);line-height:1.7;}
 .nitem-mean.bn{font-family:'Noto Sans Bengali','DM Sans',sans-serif;}
-.nitem-read{margin-left:auto;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700;}
 .nprog{width:100%;max-width:540px;margin-top:12px;display:flex;flex-direction:column;gap:8px;}
 .nprog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;}
 .nprog-label{font-weight:700;color:var(--teal);}
@@ -263,6 +275,87 @@ const NAMES=[
 .nprog-fill{position:absolute;inset:0 auto 0 0;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s ease;}
 .nprog-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--ink3);}
 .nprog-meta strong{color:var(--ink);font-weight:600;}
+
+/* DUOLINGO LESSON RUNNER VIEW (#v-nlesson) */
+#v-nlesson{min-height:100vh;position:relative;z-index:1;padding-bottom:28px;}
+.nl-wrap{width:100%;max-width:600px;margin:0 auto;padding:12px 14px 20px;flex:1;display:flex;flex-direction:column;gap:14px;}
+.nl-top{display:flex;align-items:center;gap:10px;}
+.nl-rail{flex:1;height:12px;border-radius:999px;background:var(--surf2);border:1px solid var(--border);overflow:hidden;}
+.nl-fill{height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s ease;}
+.nl-combo{padding:4px 10px;border-radius:99px;background:var(--gold-l);color:var(--gold);border:1px solid var(--gold);font-size:11px;font-weight:700;white-space:nowrap;}
+.nl-hearts{padding:5px 11px;border-radius:99px;background:var(--surf);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--flame);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.nl-stage{background:var(--surf);border:1px solid var(--border);border-radius:24px;padding:24px 20px;box-shadow:0 6px 28px var(--sh);min-height:330px;display:flex;flex-direction:column;justify-content:center;gap:18px;}
+.nl-kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:var(--ink3);}
+.nl-kicker.gold{color:var(--gold);}
+.nl-kicker.teal{color:var(--teal);}
+.nl-prompt-title{font-family:'Lora',serif;font-size:calc(20px * var(--fs-scale));font-weight:600;color:var(--ink);line-height:1.35;margin-top:4px;}
+.nl-prompt-box{padding:20px 16px;border-radius:18px;background:var(--bg);border:1px solid var(--border);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.nl-ar-big{font-family:'Amiri',serif;font-size:calc(clamp(34px,7vw,50px) * var(--fs-scale));line-height:1.7;color:var(--ink);direction:rtl;}
+.nl-tr-big{font-size:calc(16px * var(--fs-scale));font-weight:600;color:var(--teal);}
+.nl-ref{font-size:12px;color:var(--ink2);line-height:1.6;max-width:420px;margin:0 auto;}
+.nl-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:480px){.nl-choices{grid-template-columns:1fr;}}
+.nl-choice{width:100%;padding:13px 14px;border-radius:15px;border:1.5px solid var(--border);border-bottom:4px solid var(--border);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif;min-height:56px;transition:border-color .15s,background-color .15s,transform .08s;}
+.nl-choice:hover:not(:disabled){border-color:var(--gold);}
+.nl-choice.sel{border-color:var(--teal);border-bottom-color:var(--teal);background:var(--teal-l);}
+.nl-choice.right{border-color:var(--teal);background:var(--teal-l);}
+.nl-choice.wrong{border-color:var(--flame);background:rgba(232,80,10,.12);}
+.nl-key{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--surf);color:var(--ink3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nl-choice-text{font-size:calc(13.5px * var(--fs-scale));font-weight:600;line-height:1.4;flex:1;}
+.nl-choice-text.bn{font-family:'Noto Sans Bengali','DM Sans',sans-serif;}
+.nl-choice-ar{font-family:'Amiri',serif;font-size:calc(24px * var(--fs-scale));line-height:1.45;direction:rtl;text-align:right;}
+
+/* Match Pairs */
+.nl-match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.nl-match-col{display:flex;flex-direction:column;gap:9px;}
+.nl-mbtn{width:100%;padding:11px 10px;border-radius:14px;border:1.5px solid var(--border);border-bottom:4px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.nl-mbtn.sel{border-color:var(--teal);background:var(--teal-l);}
+.nl-mbtn.matched{border-color:var(--teal);background:var(--teal-l);opacity:.45;cursor:default;}
+.nl-mbtn.err{border-color:var(--flame);background:rgba(232,80,10,.14);}
+
+/* Sequence Builder */
+.nl-seq-slots{min-height:92px;padding:12px;border-radius:16px;border:2px dashed var(--border);background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;}
+.nl-seq-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.nl-chip{padding:9px 13px;border-radius:13px;border:1.5px solid var(--border);border-bottom:4px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer;text-align:center;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.nl-chip.placed{border-color:var(--teal);background:var(--teal-l);display:inline-flex;align-items:center;gap:7px;}
+.nl-chip:disabled{opacity:.25;cursor:default;}
+
+/* Typing Input */
+.nl-input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--border);background:var(--bg);color:var(--ink);font-size:16px;font-weight:600;font-family:'DM Sans',sans-serif;min-height:48px;}
+.nl-input:focus{border-color:var(--teal);outline:none;}
+
+/* Lesson Footer Feedback */
+.nl-foot{background:var(--surf);border:1.5px solid var(--border);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;transition:background-color .2s,border-color .2s;}
+.nl-foot.ok{border-color:var(--teal);background:var(--teal-l);}
+.nl-foot.bad{border-color:var(--flame);background:rgba(232,80,10,.1);}
+.nl-fb{flex:1;min-width:180px;font-size:12px;color:var(--ink2);line-height:1.45;}
+.nl-fb strong{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px;}
+.nl-foot.ok .nl-fb strong{color:var(--teal);}
+.nl-foot.bad .nl-fb strong{color:var(--flame);}
+.nl-foot-acts{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.nl-act-btn{padding:11px 22px;border-radius:13px;border:none;border-bottom:4px solid #0e4a3d;background:var(--teal);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;min-height:44px;min-width:120px;}
+.dk .nl-act-btn{color:#0d1f1c;border-bottom-color:#1f7a64;}
+.nl-act-btn:disabled{opacity:.42;cursor:not-allowed;}
+.nl-foot.bad .nl-act-btn{background:var(--flame);border-bottom-color:#a83805;color:#fff;}
+
+/* Lesson Complete Screen (#v-nfin) */
+#v-nfin{min-height:100vh;align-items:center;justify-content:center;padding:28px 16px;text-align:center;gap:18px;position:relative;z-index:1;}
+.nfin-list{width:100%;max-width:440px;background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:12px 14px;text-align:left;max-height:220px;overflow-y:auto;}
+.nfin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.nfin-row:last-child{border-bottom:none;}
+
+/* NATIVE <dialog> MODALS (closedby + top-layer animation) */
+dialog.md-dlg{opacity:0;margin:auto;padding:0;border:0;background:transparent;max-width:min(94vw,480px);width:100%;max-height:88dvh;overflow:visible;color:var(--ink);transition-property:opacity,transform,display,overlay;transition-duration:.24s;transition-timing-function:ease-out;transition-behavior:allow-discrete;}
+@media(prefers-reduced-motion:no-preference){dialog.md-dlg{transform:scale(.95) translateY(8px);}}
+dialog.md-dlg::backdrop{background-color:rgba(0,0,0,0);backdrop-filter:blur(0);transition-property:background-color,backdrop-filter,display,overlay;transition-duration:.24s;transition-timing-function:ease-out;transition-behavior:allow-discrete;}
+dialog.md-dlg[open]:where(:not([data-closing])){opacity:1;@starting-style{opacity:0;}@media(prefers-reduced-motion:no-preference){transform:scale(1) translateY(0);@starting-style{transform:scale(.95) translateY(8px);}}}
+dialog.md-dlg[open]:where(:not([data-closing]))::backdrop{background-color:rgba(0,0,0,.52);backdrop-filter:blur(3px);@starting-style{background-color:rgba(0,0,0,0);backdrop-filter:blur(0);}}
+@media(prefers-reduced-motion:reduce){dialog.md-dlg,dialog.md-dlg::backdrop{transition-duration:.1s;}}
+.dlg-card{background:var(--surf);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 14px 48px rgba(0,0,0,.28);}
+.dlg-hero{background:linear-gradient(135deg,var(--teal) 0%,#145447 100%);color:#fff;padding:24px 20px;text-align:center;position:relative;}
+.dk .dlg-hero{background:linear-gradient(135deg,#17584a 0%,#113d35 100%);}
+.dlg-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.18);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.dlg-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px;max-height:58dvh;overflow-y:auto;}
 
 /* FINISHED */
 #v-fin{min-height:100vh;align-items:center;justify-content:center;padding:28px 18px;text-align:center;gap:22px;position:relative;z-index:1;}
@@ -284,14 +377,20 @@ const NAMES=[
 /* SETTINGS */
 .sov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-end;justify-content:center;}
 .sov.on{display:flex;animation:fu .25s ease both;}
-.sp{background:var(--surf);border-radius:22px 22px 0 0;padding:26px 22px 38px;width:100%;max-width:480px;border-top:1px solid var(--border);}
+.sp{background:var(--surf);border-radius:22px 22px 0 0;padding:26px 22px 34px;width:100%;max-width:480px;border-top:1px solid var(--border);max-height:85dvh;overflow-y:auto;}
 .spt{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:18px;}
-.spr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:14px;color:var(--ink2);}
+.spr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;font-size:14px;color:var(--ink2);}
+.spr-div{height:1px;background:var(--border);margin:14px 0;}
+.spr-sub{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink3);margin-bottom:12px;}
 .spc{float:right;background:none;border:none;font-size:19px;cursor:pointer;color:var(--ink3);}
 .tgg{display:flex;border:1px solid var(--border);border-radius:99px;overflow:hidden;background:var(--surf2);}
 .tgo{padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--ink3);}
 .tgo.act{background:var(--ink);color:var(--bg);}
 .dk .tgo.act{background:var(--gold);color:#1a1d2e;}
+.fsz-ctrl{display:flex;align-items:center;gap:8px;}
+.fsz-btn{padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surf2);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.fsz-lbl{min-width:26px;text-align:center;font-size:12px;font-weight:700;color:var(--gold);}
+.chk-sw{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;}
 </style>
 </head>
 <body>
@@ -356,10 +455,16 @@ const NAMES=[
     <div class="qi"><div class="qk" id="q2k"></div><span class="qt" id="q2t"></span></div>
     <div class="qi"><div class="qk" id="q3k"></div><span class="qt" id="q3t"></span></div>
   </div>
-  <div style="margin:18px 14px 0;background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 2px 10px var(--sh);cursor:pointer;" onclick="showNames()">
-    <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--ink3);margin-bottom:12px;" id="nat">✦ Learn</div>
-    <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;">Al-Asmāʾ al-Ḥusnā</div>
-    <div style="font-size:11px;color:var(--ink2);line-height:1.5;">The 99 Beautiful Names of Allah</div>
+  <div class="dash-names-card" role="button" tabindex="0" onclick="showNames()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showNames();}">
+    <div class="dash-names-top">
+      <div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--ink3);margin-bottom:6px;" id="nat">✦ Learn &amp; Memorize</div>
+        <div style="font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:3px;">Al-Asmāʾ al-Ḥusnā</div>
+        <div style="font-size:12px;color:var(--ink2);line-height:1.5;" id="nasub">The 99 Beautiful Names of Allah · Interactive Path &amp; Drills</div>
+      </div>
+      <span class="dash-names-badge" id="dash-nmaster">0 / 99</span>
+    </div>
+    <div class="dash-names-bar"><div class="dash-names-fill" id="dash-nfill" style="width:0%"></div></div>
   </div>
 </div>
 
@@ -419,22 +524,112 @@ const NAMES=[
   <button class="btn-s" onclick="startRead()">↺ <span id="fal"></span></button>
 </div>
 
-<!-- 99 NAMES OF ALLAH -->
-<div id="v-names" class="view">
+<!-- 99 NAMES OF ALLAH HUB -->
+<div id="v-names" class="view path-mode">
   <header class="hdr">
-    <div class="ibtn" onclick="goHome()">←</div>
-    <div class="rctr">Name <span id="ncn">1</span> / 99</div>
-    <div class="ibtn" id="db3">🌙</div>
-  </header>
-  <div class="rbody">
-    <div class="nctl">
-      <div class="nseg" role="tablist" aria-label="Name view toggle">
-        <button class="nseg-btn act" id="nmode-card" type="button" onclick="setNameView('card')">Card</button>
-        <button class="nseg-btn" id="nmode-list" type="button" onclick="setNameView('list')">List</button>
-      </div>
-      <button class="nsort" id="nsort" type="button" onclick="toggleNameSort()">Sort: Original</button>
+    <button class="ibtn" type="button" onclick="goHome()" aria-label="Back to dashboard">←</button>
+    <div class="rctr" id="nhdr-title">Al-Asmāʾ al-Ḥusnā · <span id="nh-mastered">0</span>/99</div>
+    <div class="chips">
+      <div class="chip xp">✦ <span id="nh-xp">0</span></div>
+      <button class="ibtn" id="db3" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="ibtn" type="button" onclick="openSett()" aria-label="Open settings">⚙</button>
     </div>
+  </header>
+
+  <div class="nhub-wrap">
+    <div class="nctl">
+      <div class="nseg" role="tablist" aria-label="99 Names modes">
+        <button class="nseg-btn act" id="nmode-path" role="tab" aria-selected="true" type="button" onclick="setNameView('path')">Path</button>
+        <button class="nseg-btn" id="nmode-drills" role="tab" aria-selected="false" type="button" onclick="setNameView('drills')">Drills</button>
+        <button class="nseg-btn" id="nmode-card" role="tab" aria-selected="false" type="button" onclick="setNameView('card')">Cards</button>
+        <button class="nseg-btn" id="nmode-list" role="tab" aria-selected="false" type="button" onclick="setNameView('list')">All 99</button>
+      </div>
+      <button class="nsort" id="nsort" type="button" onclick="toggleNameSort()" style="display:none;">Sort: Original</button>
+    </div>
+
     <div class="nmode-views">
+      <!-- MODE 1: DUOLINGO WINDING LEARNING PATH -->
+      <div class="npath-view" id="npath-view">
+        <div class="nquick-row">
+          <div class="nquick-card">
+            <div>
+              <div class="nquick-title" id="nq-next-title">Next Lesson Ready</div>
+              <div class="nquick-sub" id="nq-next-sub">Unit 1 · Lesson 1: Ar-Rahman – Al-Malik</div>
+            </div>
+            <button class="nbtn-teal btn-3d" type="button" id="nq-start-btn" onclick="startNextNameLesson()">Start</button>
+          </div>
+          <div class="nquick-card">
+            <div>
+              <div class="nquick-title" id="nq-srs-title">Spaced Review</div>
+              <div class="nquick-sub" id="nq-srs-sub">Learn 3 names to unlock smart review.</div>
+            </div>
+            <button class="nbtn-gold btn-3d" type="button" id="nq-srs-btn" onclick="startNameDrill('srs')">Review</button>
+          </div>
+        </div>
+        <div class="npath-units" id="npath-units"></div>
+      </div>
+
+      <!-- MODE 2: TARGETED MEMORIZATION DRILLS -->
+      <div class="ndrills-view" id="ndrills-view">
+        <div class="drill-scope-row">
+          <div style="font-size:12px;color:var(--ink2);font-weight:600;" id="drill-scope-lbl">Practice Scope</div>
+          <select id="ndrill-scope" class="drill-select" aria-label="Practice scope">
+            <option value="learned">My Learned Names</option>
+            <option value="all">All 99 Names</option>
+          </select>
+        </div>
+        <div class="drill-grid">
+          <div class="drill-card">
+            <div>
+              <div class="drill-head">
+                <span class="drill-ico">↻</span>
+                <span class="drill-badge" id="ndrill-due-badge">Ready</span>
+              </div>
+              <div class="drill-name" id="dr-srs-t">Smart Spaced Review</div>
+              <div class="drill-desc" id="dr-srs-d">Focuses on the names you missed or haven’t reviewed recently with mixed exercises.</div>
+            </div>
+            <button class="nbtn-teal btn-3d" style="width:100%;" type="button" onclick="startNameDrill('srs')" id="dr-srs-b">Start Review</button>
+          </div>
+
+          <div class="drill-card">
+            <div>
+              <div class="drill-head">
+                <span class="drill-ico gold">1→99</span>
+                <span class="drill-badge">Order</span>
+              </div>
+              <div class="drill-name" id="dr-seq-t">Sequential Chain Builder</div>
+              <div class="drill-desc" id="dr-seq-d">Put consecutive Names of Allah in canonical order so you can recite them smoothly from memory.</div>
+            </div>
+            <button class="nbtn-gold btn-3d" style="width:100%;" type="button" onclick="startNameDrill('chain')" id="dr-seq-b">Practice Sequence</button>
+          </div>
+
+          <div class="drill-card">
+            <div>
+              <div class="drill-head">
+                <span class="drill-ico">🔊</span>
+                <span class="drill-badge" id="ntts-badge">Audio</span>
+              </div>
+              <div class="drill-name" id="dr-aud-t">Listening &amp; Pronunciation</div>
+              <div class="drill-desc" id="dr-aud-d">Hear the Arabic name spoken aloud and identify its meaning, with slow playback and script reveal.</div>
+            </div>
+            <button class="nbtn-teal btn-3d" style="width:100%;" type="button" onclick="startNameDrill('audio')" id="dr-aud-b">Start Listening</button>
+          </div>
+
+          <div class="drill-card">
+            <div>
+              <div class="drill-head">
+                <span class="drill-ico gold">⚡</span>
+                <span class="drill-badge">Pairs</span>
+              </div>
+              <div class="drill-name" id="dr-mat-t">Pair Match Sprint</div>
+              <div class="drill-desc" id="dr-mat-d">Rapid tap-to-match rounds connecting Arabic names to their meanings for instant recall.</div>
+            </div>
+            <button class="nbtn-gold btn-3d" style="width:100%;" type="button" onclick="startNameDrill('match')" id="dr-mat-b">Launch Sprint</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 3: PRESERVED SWIPEABLE FLIP CARDS -->
       <div class="ncard-view">
         <div class="cstage">
           <div class="cg2"></div><div class="cg1"></div>
@@ -444,13 +639,16 @@ const NAMES=[
             <div class="cflip">
               <div class="cfi" id="ncfi">
                 <div class="cf">
-                  <div style="font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;" id="nnum"></div>
-                  <div class="arabic" id="narab"></div>
+                  <div style="font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;" id="nnum"></div>
+                  <div class="arabic" id="narab" lang="ar" dir="rtl"></div>
                   <div class="trlit" id="ntrans"></div>
+                  <button class="card-audio-btn" id="ncard-speak" type="button" aria-label="Listen to pronunciation">🔊 Listen</button>
                   <div class="taphint" id="nth"></div>
                 </div>
                 <div class="cf cfb">
                   <div class="eotext" id="nmean"></div>
+                  <div class="div1"></div>
+                  <div style="font-size:12px;color:var(--ink3);text-align:center;line-height:1.6;max-width:360px;" id="nref"></div>
                 </div>
               </div>
             </div>
@@ -463,7 +661,7 @@ const NAMES=[
           </div>
           <div class="nprog-rail"><div class="nprog-fill" id="nprogFill"></div></div>
           <div class="nprog-meta">
-            <span id="nprogSeen">0 read</span>
+            <span id="nprogSeen">0 mastered</span>
             <span><strong id="nprogNow">1</strong> of <strong id="nprogTotal">99</strong></span>
           </div>
         </div>
@@ -475,10 +673,26 @@ const NAMES=[
         </div>
         <div class="sarr"><span>←</span><span>swipe to navigate · tap card to reveal</span><span>→</span></div>
       </div>
+
+      <!-- MODE 4: ALL 99 DIRECTORY + MASTERY QUILT -->
       <div class="nlist-view">
+        <div class="quilt-card">
+          <div class="quilt-head">
+            <div style="font-size:12px;font-weight:700;color:var(--ink);" id="quilt-title">99-Name Mastery Map</div>
+            <div style="font-size:11px;color:var(--ink3);" id="quilt-legend">Tap any tile to study</div>
+          </div>
+          <div class="quilt-grid" id="nquilt"></div>
+        </div>
+        <div class="nsearch-bar">
+          <label for="nsearch" class="visually-hidden">Search the 99 Names</label>
+          <input id="nsearch" class="nsearch-inp" type="search" placeholder="Search name, meaning, Arabic, or #..." />
+          <select id="nunit-filter" class="drill-select" aria-label="Filter by unit">
+            <option value="all">All 10 Units</option>
+          </select>
+        </div>
         <div class="nlist-head">
           <span id="nlistCount">99 names</span>
-          <span id="nlistHint">Tap a name to open the card</span>
+          <span id="nlistHint">Tap a name to study or pronounce</span>
         </div>
         <div class="nlist" id="nlist"></div>
       </div>
@@ -486,10 +700,110 @@ const NAMES=[
   </div>
 </div>
 
+<!-- DUOLINGO LESSON RUNNER VIEW -->
+<div id="v-nlesson" class="view">
+  <header class="hdr">
+    <button class="ibtn" type="button" id="nl-exit-btn" aria-label="Exit lesson">✕</button>
+    <div class="rctr" id="nl-header-title">Unit 1 · Lesson 1</div>
+    <button class="ibtn" id="db4" type="button" aria-label="Toggle theme">🌙</button>
+  </header>
+  <div class="nl-wrap">
+    <div class="nl-top">
+      <div class="nl-rail" role="progressbar" id="nl-prog-wrap" aria-label="Lesson progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="nl-fill" id="nl-prog-fill"></div>
+      </div>
+      <div class="nl-combo" id="nl-combo" style="display:none;">2×</div>
+      <div class="nl-hearts" id="nl-hearts">♥ <span id="nl-hearts-val">5</span></div>
+    </div>
+
+    <div class="nl-stage" id="nl-stage"></div>
+
+    <div class="nl-foot" id="nl-foot">
+      <div class="nl-fb" id="nl-fb">Select your answer or press 1–4 and Enter.</div>
+      <div class="nl-foot-acts">
+        <button class="nbtn-ghost" type="button" id="nl-skip-btn">Skip</button>
+        <button class="nl-act-btn btn-3d" type="button" id="nl-act-btn" disabled>Check</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON COMPLETE CELEBRATION VIEW -->
+<div id="v-nfin" class="view">
+  <div class="medal">✦</div>
+  <div>
+    <div class="ftitle" id="nfin-title">MashaAllah!</div>
+    <div class="fsub" id="nfin-sub">Lesson Complete</div>
+  </div>
+  <div class="fxp" id="nfin-xp">+ 25 XP earned</div>
+  <div class="fstats">
+    <div class="fst"><div class="fstv" id="nfin-acc">100%</div><div class="fstl">Accuracy</div></div>
+    <div class="fst"><div class="fstv" id="nfin-combo">3×</div><div class="fstl">Best Combo</div></div>
+    <div class="fst"><div class="fstv" id="nfin-totxp">0</div><div class="fstl">✦ Total XP</div></div>
+  </div>
+  <div class="nfin-list" id="nfin-list"></div>
+  <button class="btn-p" style="max-width:260px;" type="button" onclick="returnFromNameLesson()"><span id="nfin-cont">Continue Learning Path</span> →</button>
+  <button class="btn-s" type="button" onclick="goHome()"><span id="nfin-home">Return to Dashboard</span></button>
+</div>
+
+<!-- SCREEN READER LIVE ANNOUNCER -->
+<div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<!-- NATIVE ACCESSIBLE DIALOGS -->
+<dialog id="nd-dialog" class="md-dlg" closedby="any" aria-labelledby="nd-title">
+  <div class="dlg-card">
+    <div class="dlg-hero">
+      <button class="dlg-x" type="button" id="nd-close" aria-label="Close">✕</button>
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#f5e6c0;font-weight:700;" id="nd-tag">#1 of 99 · Unit 1</div>
+      <div class="nl-ar-big" style="color:#fff;margin:8px 0 4px;" id="nd-ar" lang="ar" dir="rtl"></div>
+      <h2 id="nd-title" style="font-family:'Lora',serif;font-size:21px;font-weight:600;"></h2>
+      <div style="font-size:13px;opacity:.92;margin-top:2px;" id="nd-en"></div>
+      <div style="font-size:13px;opacity:.9;margin-top:2px;font-family:'Noto Sans Bengali','DM Sans',sans-serif;" id="nd-bn"></div>
+    </div>
+    <div class="dlg-body">
+      <div style="padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--border);font-size:13px;color:var(--ink2);line-height:1.6;" id="nd-ref"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--border);">
+        <span style="font-size:12px;font-weight:600;color:var(--ink2);" id="nd-mlbl">Mastery 0 / 5</span>
+        <span class="nitem-dots" id="nd-mdots"></span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="nbtn-ghost" style="flex:1;" type="button" id="nd-speak">🔊 Pronounce</button>
+        <button class="nbtn-teal btn-3d" style="flex:1;" type="button" id="nd-practice">Practice Lesson</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding-top:4px;border-top:1px solid var(--border);">
+        <button class="nbtn-ghost" type="button" id="nd-prev">← Prev</button>
+        <button class="nbtn-ghost" type="button" id="nd-next">Next →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="gb-dialog" class="md-dlg" closedby="any" aria-labelledby="gb-title">
+  <div class="dlg-card">
+    <div class="dlg-hero" style="text-align:left;padding:18px 20px;">
+      <button class="dlg-x" type="button" id="gb-close" aria-label="Close guidebook">✕</button>
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#f5e6c0;font-weight:700;" id="gb-tag">Unit 1 Guidebook</div>
+      <h2 id="gb-title" style="font-family:'Lora',serif;font-size:18px;font-weight:600;margin-top:3px;padding-right:34px;"></h2>
+    </div>
+    <div class="dlg-body" id="gb-list"></div>
+  </div>
+</dialog>
+
+<dialog id="cf-dialog" class="md-dlg" closedby="any" aria-labelledby="cf-title">
+  <div class="dlg-card" style="padding:22px 20px;display:flex;flex-direction:column;gap:14px;">
+    <h2 id="cf-title" style="font-family:'Lora',serif;font-size:18px;font-weight:600;">Confirm</h2>
+    <p id="cf-msg" style="font-size:13px;color:var(--ink2);line-height:1.6;"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+      <button class="nbtn-ghost" type="button" id="cf-cancel">Cancel</button>
+      <button class="nbtn-teal btn-3d" type="button" id="cf-ok">Confirm</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- SETTINGS -->
 <div class="sov" id="sov">
   <div class="sp">
-    <button class="spc" onclick="closeSett()">✕</button>
+    <button class="spc" type="button" onclick="closeSett()" aria-label="Close settings">✕</button>
     <div class="spt" id="stt">Settings</div>
     <div class="spr"><span id="slt">Language</span>
       <div class="tgg"><div class="tgo" id="ten" onclick="setLang('en')">English</div><div class="tgo" id="tbn" onclick="setLang('bn')">বাংলা</div></div>
@@ -499,11 +813,18 @@ const NAMES=[
     </div>
     <div class="spr"><span id="sfst">Text Size</span>
       <div class="fsz-ctrl">
-        <button class="fsz-btn" onclick="fsStep(-1)">A−</button>
+        <button class="fsz-btn" type="button" onclick="fsStep(-1)">A−</button>
         <span class="fsz-lbl" id="fslbl">M</span>
-        <button class="fsz-btn" onclick="fsStep(1)">A+</button>
+        <button class="fsz-btn" type="button" onclick="fsStep(1)">A+</button>
       </div>
     </div>
+    <div class="spr-div"></div>
+    <div class="spr-sub" id="s99-hd">99 Names Learning</div>
+    <label class="spr" style="cursor:pointer;"><span id="s-zen-l">Zen Mode (Unlimited Hearts)</span><input type="checkbox" class="chk-sw" id="s-zen" onchange="updNamePrefs()" /></label>
+    <label class="spr" style="cursor:pointer;"><span id="s-unl-l">Unlock All 10 Units</span><input type="checkbox" class="chk-sw" id="s-unl" onchange="updNamePrefs()" /></label>
+    <label class="spr" style="cursor:pointer;"><span id="s-tsh-l">Show Arabic Diacritics</span><input type="checkbox" class="chk-sw" id="s-tsh" onchange="updNamePrefs()" /></label>
+    <label class="spr" style="cursor:pointer;"><span id="s-ahd-l">Arabic Script Challenge</span><input type="checkbox" class="chk-sw" id="s-ahd" onchange="updNamePrefs()" /></label>
+    <label class="spr" style="cursor:pointer;"><span id="s-sfx-l">Lesson Sound Effects</span><input type="checkbox" class="chk-sw" id="s-sfx" onchange="updNamePrefs()" /></label>
   </div>
 </div>
 
@@ -541,135 +862,355 @@ const D=[
 ];
 
 const TX={
-  en:{begin:"Begin Today's Path",cont:"Continue Path",again:"Read Again",quote:'"Verily, in the remembrance of Allah do hearts find rest." — 13:28',str:"days in a row",quests:"Daily Quests",prog:"Today",q1:"Start today's path",q2:"Complete 10 duas",q3:"Finish all 29 duas — earn 50 XP",flip:"flip card to unlock",mark:"tap to mark as read",tap:"tap to reveal",masha:"MashaAllah!",goal:"Daily Goal Reached",ret:"Return to Dashboard",ragain:"Read Again",stt:"Settings",sl:"Language",sth:"Theme",fsz:"Text Size",ob:"Begin Your Path"},
-  bn:{begin:"আজকের পথ শুরু করুন",cont:"পথ চালিয়ে যান",again:"আবার পড়ুন",quote:'"জেনে রাখো, আল্লাহর স্মরণেই হৃদয় প্রশান্ত হয়।" — ১৩:২৮',str:"দিন ধারাবাহিক",quests:"দৈনিক লক্ষ্য",prog:"আজ",q1:"আজকের পথ শুরু করুন",q2:"১০টি দুআ পূর্ণ করুন",q3:"সব ২৯টি দুআ শেষ করুন — ৫০ XP অর্জন",flip:"অর্থ দেখতে কার্ড উল্টান",mark:"পড়া শেষ হলে টিক দিন",tap:"অর্থ দেখতে ট্যাপ করুন",masha:"মাশাআল্লাহ!",goal:"দৈনিক লক্ষ্য পূরণ হয়েছে",ret:"ড্যাশবোর্ডে ফিরুন",ragain:"আবার পড়ুন",stt:"সেটিংস",sl:"ভাষা",sth:"থিম",fsz:"লেখার আকার",ob:"পথ শুরু করুন"}
+  en:{
+    begin:"Begin Today's Path",cont:"Continue Path",again:"Read Again",
+    quote:'"Verily, in the remembrance of Allah do hearts find rest." — 13:28',
+    str:"days in a row",quests:"Daily Quests",prog:"Today",
+    q1:"Start today's path",q2:"Complete 10 duas",q3:"Finish all 29 duas — earn 50 XP",
+    flip:"flip card to unlock",mark:"tap to mark as read",tap:"tap to reveal",
+    masha:"MashaAllah!",goal:"Daily Goal Reached",ret:"Return to Dashboard",ragain:"Read Again",
+    stt:"Settings",sl:"Language",sth:"Theme",fsz:"Text Size",ob:"Begin Your Path",
+    nat:"✦ Learn & Memorize",nasub:"The 99 Beautiful Names of Allah · Interactive Path & Drills",
+    mPath:"Path",mDrills:"Drills",mCards:"Cards",mAll:"All 99",
+    s99hd:"99 Names Learning",sZen:"Zen Mode (Unlimited Hearts)",sUnl:"Unlock All 10 Units",
+    sTsh:"Show Arabic Diacritics",sAhd:"Arabic Script Challenge",sSfx:"Lesson Sound Effects",
+    contPath:"Continue Learning Path",start:"Start",review:"Review",practice:"Practice",
+    guidebook:"Guidebook",mastered:"mastered",due:"due",ready:"Ready",
+    drSrsT:"Smart Spaced Review",drSrsD:"Focuses on names you missed or haven’t reviewed recently with mixed exercises.",drSrsB:"Start Review",
+    drSeqT:"Sequential Chain Builder",drSeqD:"Arrange consecutive Names of Allah in canonical order so you can recite smoothly from memory.",drSeqB:"Practice Sequence",
+    drAudT:"Listening & Pronunciation",drAudD:"Hear the Arabic name spoken aloud and pick its meaning, with slow playback and script reveal.",drAudB:"Start Listening",
+    drMatT:"Pair Match Sprint",drMatD:"Rapid tap-to-match rounds connecting Arabic names to their meanings for instant recall.",drMatB:"Launch Sprint",
+    scopeLbl:"Practice Scope",quiltTitle:"99-Name Mastery Map",quiltLegend:"Tap any tile to study"
+  },
+  bn:{
+    begin:"আজকের পথ শুরু করুন",cont:"পথ চালিয়ে যান",again:"আবার পড়ুন",
+    quote:'"জেনে রাখো, আল্লাহর স্মরণেই হৃদয় প্রশান্ত হয়।" — ১৩:২৮',
+    str:"দিন ধারাবাহিক",quests:"দৈনিক লক্ষ্য",prog:"আজ",
+    q1:"আজকের পথ শুরু করুন",q2:"১০টি দুআ পূর্ণ করুন",q3:"সব ২৯টি দুআ শেষ করুন — ৫০ XP অর্জন",
+    flip:"অর্থ দেখতে কার্ড উল্টান",mark:"পড়া শেষ হলে টিক দিন",tap:"অর্থ দেখতে ট্যাপ করুন",
+    masha:"মাশাআল্লাহ!",goal:"দৈনিক লক্ষ্য পূরণ হয়েছে",ret:"ড্যাশবোর্ডে ফিরুন",ragain:"আবার পড়ুন",
+    stt:"সেটিংস",sl:"ভাষা",sth:"থিম",fsz:"লেখার আকার",ob:"পথ শুরু করুন",
+    nat:"✦ শিখুন ও মুখস্থ করুন",nasub:"আল্লাহর ৯৯টি সুন্দর নাম · ইন্টারেক্টিভ পাঠ ও অনুশীলন",
+    mPath:"পাঠ",mDrills:"অনুশীলন",mCards:"কার্ড",mAll:"সব ৯৯টি",
+    s99hd:"৯৯ নাম শিক্ষা",sZen:"জেন মোড (সীমাহীন হার্ট)",sUnl:"সব ১০টি ইউনিট আনলক করুন",
+    sTsh:"আরবি হরকত দেখান",sAhd:"আরবি লিপি চ্যালেঞ্জ",sSfx:"পাঠের সাউন্ড ইফেক্ট",
+    contPath:"শেখার পথ চালিয়ে যান",start:"শুরু করুন",review:"রিভিউ",practice:"অনুশীলন",
+    guidebook:"গাইডবুক",mastered:"মুখস্থ",due:"বাকি",ready:"প্রস্তুত",
+    drSrsT:"স্মার্ট স্পেসড রিভিউ",drSrsD:"যে নামগুলো ভুল হয়েছে বা সম্প্রতি অনুশীলন হয়নি, সেগুলো অগ্রাধিকার দিয়ে রিভিউ করুন।",drSrsB:"রিভিউ শুরু করুন",
+    drSeqT:"ধারাবাহিক ক্রম অনুশীলন",drSeqD:"ধারাবাহিক নামগুলো সঠিক ক্রমে সাজিয়ে ১ থেকে ৯৯ পর্যন্ত মুখস্থ শক্ত করুন।",drSeqB:"ক্রম অনুশীলন",
+    drAudT:"শোনা ও উচ্চারণ কুইজ",drAudD:"আরবি উচ্চারণ শুনে সঠিক অর্থ চিনুন—ধীর গতির অডিও ও আরবি লিপি দেখার সুবিধাসহ।",drAudB:"অডিও কুইজ",
+    drMatT:"জোড়া মেলানো স্প্রিন্ট",drMatD:"দ্রুত আরবি নাম ও অর্থের জোড়া মিলিয়ে স্মরণশক্তি বাড়ান।",drMatB:"স্প্রিন্ট শুরু করুন",
+    scopeLbl:"অনুশীলনের পরিসর",quiltTitle:"৯৯ নামের দক্ষতা মানচিত্র",quiltLegend:"যেকোনো ঘরে ট্যাপ করে পড়ুন"
+  }
 };
 
-const NAMES=[
-{n:1,a:"الله",t:"Allah",e:"The God",b:"আল্লাহ"},
-{n:2,a:"الرحمن",t:"Ar-Rahman",e:"The Most Gracious, The Entirely Merciful",b:"পরম দয়ালু"},
-{n:3,a:"الرحيم",t:"Ar-Rahim",e:"The Especially Merciful",b:"চরম দয়ালু"},
-{n:4,a:"الملك",t:"Al-Malik",e:"The King and Owner of Dominion",b:"বাদশাহ"},
-{n:5,a:"القدوس",t:"Al-Quddus",e:"The Absolutely Pure and Perfect",b:"পবিত্র"},
-{n:6,a:"السلام",t:"As-Salam",e:"The Source of Peace",b:"শান্তিদাতা"},
-{n:7,a:"المؤمن",t:"Al-Mumin",e:"The Granter of Security and Faith",b:"বিশ্বাস দেওয়ানো"},
-{n:8,a:"المهيمن",t:"Al-Muhaymin",e:"The Guardian, The Witness, The Overseer",b:"রক্ষক"},
-{n:9,a:"العزيز",t:"Al-Aziz",e:"The Almighty, The All-Powerful",b:"শক্তিশালী"},
-{n:10,a:"الجبار",t:"Al-Jabbar",e:"The Compeller, The Restorer",b:"শক্তিশালী"},
-{n:11,a:"المتكبر",t:"Al-Mutakabbir",e:"The Supreme in Glory, The Rightfully Proud",b:"গর্বী"},
-{n:12,a:"الخالق",t:"Al-Khaliq",e:"The Creator, The Maker",b:"স্রষ্টা"},
-{n:13,a:"البارئ",t:"Al-Bari",e:"The Originator, The Inventor",b:"নির্মাতা"},
-{n:14,a:"المصور",t:"Al-Musawwir",e:"The Fashioner, The Shaper",b:"রূপদাতা"},
-{n:15,a:"الغفار",t:"Al-Ghaffar",e:"The Constant Forgiver, The Great Forgiver",b:"ক্ষমাশীল"},
-{n:16,a:"القهار",t:"Al-Qahhar",e:"The Subduer, The Ever-Dominating",b:"পরাক্রমশালী"},
-{n:17,a:"الوهاب",t:"Al-Wahhab",e:"The Giver of Gifts, The Bestower",b:"দানশীল"},
-{n:18,a:"الرزاق",t:"Ar-Razzaq",e:"The Ever-Providing, The Constant Provider",b:"জীবিকাদাতা"},
-{n:19,a:"الفتاح",t:"Al-Fattah",e:"The Opener, The Judge",b:"খোলাসারিকারী"},
-{n:20,a:"العليم",t:"Al-Alim",e:"The All-Knowing, The Omniscient",b:"সর্বজ্ঞ"},
-{n:21,a:"القابض",t:"Al-Qabid",e:"The Withholder, The Restrainer",b:"সংকুচনকারী"},
-{n:22,a:"الباسط",t:"Al-Basit",e:"The Extender, The Expander",b:"প্রসারকারী"},
-{n:23,a:"الخافض",t:"Al-Khafid",e:"The Reducer, The Abaser",b:"অবনমনকারী"},
-{n:24,a:"الرافع",t:"Ar-Rafi",e:"The Exalter, The Elevator",b:"উন্নয়নকারী"},
-{n:25,a:"المعز",t:"Al-Muiz",e:"The Honourer, The Bestower of Honor",b:"সম্মান দায়ক"},
-{n:26,a:"المذل",t:"Al-Mudill",e:"The Dishonourer, The Humiliator",b:"অপমানকারী"},
-{n:27,a:"السميع",t:"As-Sami",e:"The All-Hearing",b:"সর্বশ্রোতা"},
-{n:28,a:"البصير",t:"Al-Basir",e:"The All-Seeing",b:"সর্বদ্রষ্টা"},
-{n:29,a:"الحكم",t:"Al-Hakam",e:"The Judge, The Giver of Justice",b:"বিচারক"},
-{n:30,a:"العدل",t:"Al-Adl",e:"The Utterly Just",b:"ন্যায়পরায়ণ"},
-{n:31,a:"اللطيف",t:"Al-Latif",e:"The Most Gentle, The Subtle One",b:"সূক্ষ্ম"},
-{n:32,a:"الخبير",t:"Al-Khabir",e:"The All-Aware, The All-Acquainted",b:"অবগত"},
-{n:33,a:"الحليم",t:"Al-Halim",e:"The Most Forbearing",b:"সহনশীল"},
-{n:34,a:"العظيم",t:"Al-Azim",e:"The Magnificent, The Supreme",b:"মহান"},
-{n:35,a:"الغفور",t:"Al-Ghafur",e:"The Forgiving, The Exceedingly Forgiving",b:"অত্যন্ত ক্ষমাশীল"},
-{n:36,a:"الشكور",t:"Ash-Shakur",e:"The Most Appreciative",b:"কৃতজ্ঞ"},
-{n:37,a:"العلي",t:"Al-Ali",e:"The Most High, The Exalted",b:"সর্বোচ্চ"},
-{n:38,a:"الكبير",t:"Al-Kabir",e:"The Greatest, The Most Grand",b:"সর্ববৃহৎ"},
-{n:39,a:"الحفيظ",t:"Al-Hafiz",e:"The Preserver, The All-Heedful",b:"রক্ষাকারী"},
-{n:40,a:"المقيت",t:"Al-Muqit",e:"The Nourisher, The All-Powerful Maintainer",b:"জীবিকা প্রদানকারী"},
-{n:41,a:"الحسيب",t:"Al-Hasib",e:"The Reckoner",b:"হিসাব-গ্রহণকারী"},
-{n:42,a:"الجليل",t:"Al-Jalil",e:"The Majestic",b:"মহিমান্বিত"},
-{n:43,a:"الكريم",t:"Al-Karim",e:"The Most Generous, The Most Noble",b:"উদার"},
-{n:44,a:"الرقيب",t:"Ar-Raqib",e:"The Watchful, The All-Watchful",b:"পর্যবেক্ষক"},
-{n:45,a:"المجيب",t:"Al-Mujib",e:"The Responsive, The Answerer",b:"প্রতিক্রিয়াশীল"},
-{n:46,a:"الواسع",t:"Al-Wasi",e:"The All-Encompassing, the Boundless",b:"বিস্তৃত"},
-{n:47,a:"الحكيم",t:"Al-Hakim",e:"The All-Wise",b:"জ্ঞানী"},
-{n:48,a:"الودود",t:"Al-Wadud",e:"The Most Loving",b:"ভালোবাসাকারী"},
-{n:49,a:"المجيد",t:"Al-Majid",e:"The All-Glorious, The Ever-Majestic",b:"গরিমায়িত"},
-{n:50,a:"الباعث",t:"Al-Baith",e:"The Resurrector, The Infuser of New Life",b:"পুনরুত্থানকারী"},
-{n:51,a:"الشهيد",t:"As-Shahid",e:"The All-Witnessing",b:"সাক্ষী"},
-{n:52,a:"الحق",t:"Al-Haq",e:"The Absolute Truth",b:"সত্য"},
-{n:53,a:"الوكيل",t:"Al-Wakil",e:"The Trustee, The Disposer of Affairs",b:"পরিচালক"},
-{n:54,a:"القوي",t:"Al-Qawi",e:"The All-Strong",b:"শক্তিশালী"},
-{n:55,a:"المتين",t:"Al-Matin",e:"The Firm, The Steadfast",b:"দৃঢ়"},
-{n:56,a:"الولي",t:"Al-Wali",e:"The Protector, The Guardian",b:"অভিভাবক"},
-{n:57,a:"الحميد",t:"Al-Hamid",e:"The Praiseworthy, The Most Praised",b:"প্রশংসিত"},
-{n:58,a:"المحصي",t:"Al-Muhsi",e:"The All-Enumerating, The Counter",b:"গণনাকারী"},
-{n:59,a:"المبدئ",t:"Al-Mubdi",e:"The Originator, The Initiator",b:"সৃষ্টিকারী"},
-{n:60,a:"المعيد",t:"Al-Muid",e:"The Restorer, The Reviver",b:"পুনরাবৃত্তিকারী"},
-{n:61,a:"المحيي",t:"Al-Muhyi",e:"The Giver of Life",b:"জীবনদাতা"},
-{n:62,a:"المميت",t:"Al-Mumit",e:"The Taker of Life, The Causer of Death",b:"মৃত্যুদাতা"},
-{n:63,a:"الحي",t:"Al-Hayy",e:"The Ever-Living",b:"চিরঞ্জীব"},
-{n:64,a:"القيوم",t:"Al-Qayyum",e:"The Sustainer, The Self-Subsisting",b:"স্থায়ী"},
-{n:65,a:"الواجد",t:"Al-Wajid",e:"The Ever-Wealthy, The Self-Sufficient",b:"খুঁজে পায়"},
-{n:66,a:"الماجد",t:"Al-Majid",e:"The Noble, The Generous",b:"মহান"},
-{n:67,a:"الواحد",t:"Al-Wahid",e:"The One, The Indivisible",b:"একক"},
-{n:68,a:"الأحد",t:"Al-Ahad",e:"The Unique, The Only One",b:"একাকী"},
-{n:69,a:"الصمد",t:"As-Samad",e:"The Self-Subsisting, The One Upon Whom All Depend",b:"চিরস্থায়ী"},
-{n:70,a:"القادر",t:"Al-Qadir",e:"The Omnipotent, The All-Able",b:"সর্বশক্তিমান"},
-{n:71,a:"المقتدر",t:"Al-Muqtadir",e:"The All-Powerful, The Dominant",b:"ক্ষমতাশীল"},
-{n:72,a:"المقدم",t:"Al-Muqaddim",e:"The Expediter, The Promoter",b:"অগ্রগামী"},
-{n:73,a:"المؤخر",t:"Al-Muakhkhir",e:"The Delayer, The Postponer",b:"পিছিয়ে রাখে"},
-{n:74,a:"الأول",t:"Al-Awwal",e:"The First, The Pre-Existing",b:"প্রথম"},
-{n:75,a:"الآخر",t:"Al-Akhir",e:"The Last, The Ever-Remaining",b:"শেষ"},
-{n:76,a:"الظاهر",t:"Az-Zahir",e:"The Manifest, The Highest",b:"প্রকাশ্য"},
-{n:77,a:"الباطن",t:"Al-Batin",e:"The Hidden One, Knower of the Hidden",b:"লুকানো"},
-{n:78,a:"الوالي",t:"Al-Wali",e:"The Sole Governor",b:"শাসক"},
-{n:79,a:"المتعالي",t:"Al-Mutali",e:"The Self-Exalted",b:"সর্বোচ্চতর"},
-{n:80,a:"البر",t:"Al-Barr",e:"The Source of All Goodness",b:"দয়ালু"},
-{n:81,a:"التواب",t:"At-Tawwab",e:"The Accepter of Repentance, The Ever-Relenting",b:"তওবা গ্রহণকারী"},
-{n:82,a:"المنتقم",t:"Al-Muntaqim",e:"The Avenger",b:"প্রতিশোধী"},
-{n:83,a:"العفو",t:"Al-Afuww",e:"The Pardoner",b:"ক্ষমাকারী"},
-{n:84,a:"الرؤوف",t:"Ar-Rauf",e:"The Most Kind",b:"করুণাশীল"},
-{n:85,a:"مالك الملك",t:"Malik-ul-Mulk",e:"Master of the Dominion, Owner of the Kingdom",b:"সার্বভৌম মালিক"},
-{n:86,a:"ذو الجلال والإكرام",t:"Dhul-Jalal wal-Ikram",e:"Possessor of Glory and Honour",b:"মহিমা এবং দানের মালিক"},
-{n:87,a:"المقسط",t:"Al-Muqsit",e:"The Just One",b:"ন্যায়নিষ্ঠ"},
-{n:88,a:"الجامع",t:"Al-Jami",e:"The Gatherer, the Uniter",b:"সংগ্রাহক"},
-{n:89,a:"الغني",t:"Al-Ghani",e:"The Self-Sufficient, The Free of All Need",b:"সমৃদ্ধ"},
-{n:90,a:"المغني",t:"Al-Mughni",e:"The Enricher",b:"সমৃদ্ধিদাতা"},
-{n:91,a:"المانع",t:"Al-Mani",e:"The Withholder",b:"প্রতিরোধকারী"},
-{n:92,a:"الضار",t:"Ad-Darr",e:"The Creator of Harm",b:"ক্ষতিকর"},
-{n:93,a:"النافع",t:"An-Nafi",e:"The Propitious, The Benefactor",b:"উপকারী"},
-{n:94,a:"النور",t:"An-Nur",e:"The Light",b:"আলো"},
-{n:95,a:"الهادي",t:"Al-Hadi",e:"The Guide",b:"পথপ্রদর্শক"},
-{n:96,a:"البديع",t:"Al-Badi",e:"The Incomparable Originator",b:"অভিনব সৃষ্টিকারী"},
-{n:97,a:"الباقي",t:"Al-Baqi",e:"The Ever-LLasting",b:"চিরস্থায়ী"},
-{n:98,a:"الوارث",t:"Al-Warith",e:"The Inheritor",b:"উত্তরাধিকারী"},
-{n:99,a:"الرشيد",t:"Ar-Rashid",e:"The Guide to the Right Path",b:"সঠিক পথের নির্দেশক"}
+const NAME_UNITS=[
+  {id:1,t:"Mercy, Sovereignty & Holiness",bn:"রহমত, সার্বভৌমত্ব ও পবিত্রতা",sub:"Names 1–10 · Opening foundations of mercy and majesty",tone:"teal"},
+  {id:2,t:"Creation, Forgiveness & Provision",bn:"সৃষ্টি, ক্ষমা ও রিজিক",sub:"Names 11–20 · The Creator who sustains and forgives",tone:"gold"},
+  {id:3,t:"Honor, Justice & Subtlety",bn:"সম্মান, ন্যায়বিচার ও সূক্ষ্মতা",sub:"Names 21–30 · Elevation, hearing, sight, and gentle care",tone:"teal"},
+  {id:4,t:"Awareness, Gratitude & Watchfulness",bn:"সচেতনতা, কৃতজ্ঞতা ও সংরক্ষণ",sub:"Names 31–40 · Forbearance, preservation, and sufficiency",tone:"gold"},
+  {id:5,t:"Majesty, Love & Witness",bn:"মহিমা, ভালোবাসা ও সাক্ষ্য",sub:"Names 41–50 · Generosity, wisdom, love, and presence",tone:"teal"},
+  {id:6,t:"Truth, Strength & Life",bn:"সত্য, শক্তি ও জীবন",sub:"Names 51–60 · Absolute truth, reliance, and renewal",tone:"gold"},
+  {id:7,t:"Ever-Living, Oneness & Power",bn:"চিরঞ্জীব, একত্ব ও ক্ষমতা",sub:"Names 61–70 · Eternal life, refuge, and divine decree",tone:"teal"},
+  {id:8,t:"Eternity, Nearness & Repentance",bn:"অনন্তকাল, নৈকট্য ও তওবা",sub:"Names 71–80 · First and Last, manifest and near",tone:"gold"},
+  {id:9,t:"Compassion, Equity & Sufficiency",bn:"করুণা, সাম্য ও অমুখাপেক্ষিতা",sub:"Names 81–90 · Pardon, sovereignty, and protection",tone:"teal"},
+  {id:10,t:"Light, Guidance & Patience",bn:"আলো, হেদায়েত ও ধৈর্য",sub:"Names 91–99 · Illuminating light, guidance, and eternity",tone:"gold"}
 ];
+
+/* Canonical 99 Names of Allah (Al-Tirmidhi order #1 Ar-Rahman to #99 As-Sabur) with Arabic tashkeel, EN + BN meanings, and reflection */
+const NAMES=[
+  {n:1,a:"الرَّحْمَٰنُ",t:"Ar-Rahman",e:"The Most Merciful",b:"পরম করুণাময়",r:"All-encompassing mercy that embraces every creation in this world.",u:1},
+  {n:2,a:"الرَّحِيمُ",t:"Ar-Rahim",e:"The Especially Merciful",b:"অতিশয় দয়ালু",r:"Deep, abiding mercy bestowed uniquely upon the believers.",u:1},
+  {n:3,a:"الْمَلِكُ",t:"Al-Malik",e:"The Sovereign King",b:"সার্বভৌম অধিপতি",r:"The absolute Ruler and Owner of all dominion in heaven and earth.",u:1},
+  {n:4,a:"الْقُدُّوسُ",t:"Al-Quddus",e:"The Most Sacred",b:"মহাপবিত্র",r:"Pure and free from every imperfection, flaw, or shortcoming.",u:1},
+  {n:5,a:"السَّلَامُ",t:"As-Salam",e:"The Source of Peace",b:"শান্তি ও নিরাপত্তার উৎস",r:"The Giver of safety, wholeness, and tranquility free from all defects.",u:1},
+  {n:6,a:"الْمُؤْمِنُ",t:"Al-Mu'min",e:"The Granter of Security",b:"নিরাপত্তা ও ঈমান দানকারী",r:"The One who bestows faith, safety, and assurance upon His servants.",u:1},
+  {n:7,a:"الْمُهَيْمِنُ",t:"Al-Muhaymin",e:"The Guardian & Overseer",b:"রক্ষণাবেক্ষণকারী ও পর্যবেক্ষক",r:"The watchful Protector who witnesses and preserves all creation.",u:1},
+  {n:8,a:"الْعَزِيزُ",t:"Al-Aziz",e:"The Almighty",b:"পরাক্রমশালী",r:"The Invincible and Honorable whose might can never be overcome.",u:1},
+  {n:9,a:"الْجَبَّارُ",t:"Al-Jabbar",e:"The Compeller & Restorer",b:"প্রবল প্রতাপশালী ও সংশোধনকারী",r:"The Irresistible who also mends broken hearts and restores the weak.",u:1},
+  {n:10,a:"الْمُتَكَبِّرُ",t:"Al-Mutakabbir",e:"The Supreme in Greatness",b:"সর্বশ্রেষ্ঠ ও মহিমান্বিত",r:"The One to whom all true majesty and greatness exclusively belong.",u:1},
+  {n:11,a:"الْخَالِقُ",t:"Al-Khaliq",e:"The Creator",b:"সৃষ্টিকর্তা",r:"The One who brings all things into existence from nothingness.",u:2},
+  {n:12,a:"الْبَارِئُ",t:"Al-Bari'",e:"The Evolver & Maker",b:"নিপুণ নির্মাতা",r:"The One who creates with flawless harmony and distinct proportion.",u:2},
+  {n:13,a:"الْمُصَوِّرُ",t:"Al-Musawwir",e:"The Fashioner of Forms",b:"আকৃতিদানকারী",r:"The One who gives every creation its unique shape, beauty, and identity.",u:2},
+  {n:14,a:"الْغَفَّارُ",t:"Al-Ghaffar",e:"The Repeatedly Forgiving",b:"অত্যন্ত ক্ষমাশীল",r:"The One who continually conceals faults and forgives sins again and again.",u:2},
+  {n:15,a:"الْقَهَّارُ",t:"Al-Qahhar",e:"The All-Subduer",b:"সর্বজয়ী ও দমনকারী",r:"The Dominant over all things, to whom every force in existence submits.",u:2},
+  {n:16,a:"الْوَهَّابُ",t:"Al-Wahhab",e:"The Supreme Bestower",b:"মহা দানশীল",r:"The One who gives generously and continuously without expecting return.",u:2},
+  {n:17,a:"الرَّزَّاقُ",t:"Ar-Razzaq",e:"The Constant Provider",b:"রিজিকদাতা",r:"The Sustainer of every living being with physical and spiritual nourishment.",u:2},
+  {n:18,a:"الْفَتَّاحُ",t:"Al-Fattah",e:"The Opener & Judge",b:"বিজয়দানকারী ও ফয়সালাকারী",r:"The One who unlocks closed doors, brings victory, and judges with truth.",u:2},
+  {n:19,a:"الْعَلِيمُ",t:"Al-Alim",e:"The All-Knowing",b:"সর্বজ্ঞ",r:"The One whose infinite knowledge encompasses the seen and the unseen.",u:2},
+  {n:20,a:"الْقَابِضُ",t:"Al-Qabid",e:"The Withholder",b:"সংকোচনকারী",r:"The One who restricts provision or trials by His perfect wisdom.",u:2},
+  {n:21,a:"الْبَاسِطُ",t:"Al-Basit",e:"The Expander",b:"প্রসারণকারী",r:"The One who expands sustenance, joy, and relief generously at will.",u:3},
+  {n:22,a:"الْخَافِضُ",t:"Al-Khafid",e:"The Abaser",b:"অবনতকারী",r:"The One who humbles the arrogant and lowers whom He wills.",u:3},
+  {n:23,a:"الرَّافِعُ",t:"Ar-Rafi'",e:"The Exalter",b:"উন্নীতকারী",r:"The One who elevates the humble and raises the ranks of the righteous.",u:3},
+  {n:24,a:"الْمُعِزُّ",t:"Al-Mu'izz",e:"The Giver of Honor",b:"সম্মানদানকারী",r:"The One who grants dignity, strength, and true honor to whom He wills.",u:3},
+  {n:25,a:"الْمُذِلُّ",t:"Al-Mudhill",e:"The Giver of Dishonor",b:"অপমানকারী",r:"The One who removes honor from those who persist in tyranny and falsehood.",u:3},
+  {n:26,a:"السَّمِيعُ",t:"As-Sami'",e:"The All-Hearing",b:"সর্বশ্রোতা",r:"The One who hears every whisper, prayer, and unspoken plea in every tongue.",u:3},
+  {n:27,a:"الْبَصِيرُ",t:"Al-Basir",e:"The All-Seeing",b:"সর্বদ্রষ্টা",r:"The One who sees the smallest detail in the darkest night without effort.",u:3},
+  {n:28,a:"الْحَكَمُ",t:"Al-Hakam",e:"The Impartial Judge",b:"চূড়ান্ত বিচারক",r:"The ultimate Arbiter whose decree is final and completely just.",u:3},
+  {n:29,a:"الْعَدْلُ",t:"Al-Adl",e:"The Utterly Just",b:"পরম ন্যায়পরায়ণ",r:"The One who never wrongs anyone by even the weight of a speck.",u:3},
+  {n:30,a:"اللَّطِيفُ",t:"Al-Latif",e:"The Subtle & Kind",b:"সূক্ষ্মদর্শী ও কোমল",r:"The One who delivers gentle care and hidden blessings in ways unseen.",u:3},
+  {n:31,a:"الْخَبِيرُ",t:"Al-Khabir",e:"The All-Aware",b:"সম্যক অবগত",r:"The One intimately acquainted with the innermost realities of all things.",u:4},
+  {n:32,a:"الْحَلِيمُ",t:"Al-Halim",e:"The Most Forbearing",b:"পরম সহনশীল",r:"The Patient who does not rush to punish, giving ample room to repent.",u:4},
+  {n:33,a:"الْعَظِيمُ",t:"Al-Azim",e:"The Magnificent",b:"সুমহান",r:"The Tremendous in glory, far beyond what any mind can fully grasp.",u:4},
+  {n:34,a:"الْغَفُورُ",t:"Al-Ghafur",e:"The Exceedingly Forgiving",b:"মহা ক্ষমাশীল",r:"The One whose forgiveness covers and erases even the gravest sins.",u:4},
+  {n:35,a:"الشَّكُورُ",t:"Ash-Shakur",e:"The Most Appreciative",b:"গুণগ্রাহী ও কৃতজ্ঞ",r:"The One who rewards even the smallest sincere deed abundantly.",u:4},
+  {n:36,a:"الْعَلِيُّ",t:"Al-Aliyy",e:"The Most High",b:"সর্বোচ্চ",r:"The Exalted above all creation in essence, status, and supremacy.",u:4},
+  {n:37,a:"الْكَبِيرُ",t:"Al-Kabir",e:"The Most Great",b:"সর্ববৃহৎ",r:"The Infinitely Great beside whom all worldly powers are minuscule.",u:4},
+  {n:38,a:"الْحَفِيظُ",t:"Al-Hafiz",e:"The Preserver",b:"মহা সংরক্ষক",r:"The One who safeguards the universe, His servants, and every deed.",u:4},
+  {n:39,a:"الْمُقِيتُ",t:"Al-Muqit",e:"The Sustainer & Nourisher",b:"জীবিকা ও শক্তিদানকারী",r:"The One who proportions exact nourishment and strength for every creature.",u:4},
+  {n:40,a:"الْحَسِيبُ",t:"Al-Hasib",e:"The Reckoner & Sufficient",b:"হিসাবগ্রহণকারী ও যথেষ্ট",r:"The One who takes account of all deeds and suffices those who rely on Him.",u:4},
+  {n:41,a:"الْجَلِيلُ",t:"Al-Jalil",e:"The Majestic",b:"মহিমান্বিত",r:"The One adorned with absolute awe, beauty, and noble attributes.",u:5},
+  {n:42,a:"الْكَرِيمُ",t:"Al-Karim",e:"The Most Generous",b:"পরম উদার ও দাতা",r:"The Noble Giver who grants before being asked and pardons with grace.",u:5},
+  {n:43,a:"الرَّقِيبُ",t:"Ar-Raqib",e:"The Watchful",b:"সতর্ক পর্যবেক্ষক",r:"The Ever-Vigilant Observer from whom no thought or action is hidden.",u:5},
+  {n:44,a:"الْمُجِيبُ",t:"Al-Mujib",e:"The Responsive",b:"দুআ কবুলকারী",r:"The One who hears and answers the calls of those who turn to Him.",u:5},
+  {n:45,a:"الْوَاسِعُ",t:"Al-Wasi'",e:"The All-Encompassing",b:"সর্বব্যাপী ও অসীম",r:"The Boundless in mercy, knowledge, wealth, and forgiveness.",u:5},
+  {n:46,a:"الْحَكِيمُ",t:"Al-Hakim",e:"The All-Wise",b:"পরম প্রজ্ঞাময়",r:"The One who places everything in its exact right place with purpose.",u:5},
+  {n:47,a:"الْوَدُودُ",t:"Al-Wadud",e:"The Most Loving",b:"অত্যন্ত স্নেহশীল ও প্রেমময়",r:"The Source of pure, active love who loves His righteous servants.",u:5},
+  {n:48,a:"الْمَجِيدُ",t:"Al-Majeed",e:"The Most Glorious",b:"মহা গৌরবান্বিত",r:"The One full of honor, splendor, and boundless goodness.",u:5},
+  {n:49,a:"الْبَاعِثُ",t:"Al-Ba'ith",e:"The Resurrector",b:"পুনরুত্থানকারী",r:"The One who raises the dead to life and awakens hearts to guidance.",u:5},
+  {n:50,a:"الشَّهِيدُ",t:"Ash-Shahid",e:"The All-Witnessing",b:"সর্বসাক্ষী",r:"The Ever-Present Witness over everything that occurs in creation.",u:5},
+  {n:51,a:"الْحَقُّ",t:"Al-Haqq",e:"The Absolute Truth",b:"পরম সত্য",r:"The Ultimate Reality whose existence, words, and promises are true.",u:6},
+  {n:52,a:"الْوَكِيلُ",t:"Al-Wakil",e:"The Disposer of Affairs",b:"কর্মবিধায়ক ও আস্থাভাজন",r:"The Ultimate Trustee upon whom hearts can completely rely.",u:6},
+  {n:53,a:"الْقَوِيُّ",t:"Al-Qawiyy",e:"The All-Strong",b:"সর্বশক্তিমান",r:"The Possessor of complete, inexhaustible strength and power.",u:6},
+  {n:54,a:"الْمَتِينُ",t:"Al-Matin",e:"The Firm & Steadfast",b:"সুদৃঢ় ও অটল",r:"The Unshakable whose might never wavers or experiences fatigue.",u:6},
+  {n:55,a:"الْوَلِيُّ",t:"Al-Waliyy",e:"The Protecting Friend",b:"অভিভাবক ও সাহায্যকারী বন্ধু",r:"The Close Ally who supports, guides, and defends the believers.",u:6},
+  {n:56,a:"الْحَمِيدُ",t:"Al-Hamid",e:"The Praiseworthy",b:"সকল প্রশংসার যোগ্য",r:"The One deserving of all praise in every state, both ease and hardship.",u:6},
+  {n:57,a:"الْمُحْصِي",t:"Al-Muhsi",e:"The All-Enumerating",b:"সর্বগণনাকারী",r:"The One who knows the exact count and measure of everything in existence.",u:6},
+  {n:58,a:"الْمُبْدِئُ",t:"Al-Mubdi'",e:"The Originator",b:"প্রথম সৃষ্টিকারী",r:"The One who initiates creation without any prior model or precedent.",u:6},
+  {n:59,a:"الْمُعِيدُ",t:"Al-Mu'id",e:"The Restorer",b:"পুনঃসৃষ্টিকারী",r:"The One who brings creation back to life and repeats its cycles.",u:6},
+  {n:60,a:"الْمُحْيِي",t:"Al-Muhyi",e:"The Giver of Life",b:"জীবনদাতা",r:"The One who breathes life into bodies, barren earth, and weary hearts.",u:6},
+  {n:61,a:"الْمُمِيتُ",t:"Al-Mumit",e:"The Bringer of Death",b:"মৃত্যুদাতা",r:"The One who decrees the end of every mortal lifespan at its appointed time.",u:7},
+  {n:62,a:"الْحَيُّ",t:"Al-Hayy",e:"The Ever-Living",b:"চিরঞ্জীব",r:"The Eternally Alive whose life has no beginning, end, or sleep.",u:7},
+  {n:63,a:"الْقَيُّومُ",t:"Al-Qayyum",e:"The Self-Subsisting",b:"চিরস্থায়ী ও ধারক",r:"The Sustainer of all existence who depends on nothing yet everything depends on Him.",u:7},
+  {n:64,a:"الْوَاجِدُ",t:"Al-Wajid",e:"The Perceiver & Finder",b:"স্বয়ংসম্পূর্ণ ও উদ্ভাবক",r:"The Self-Sufficient who lacks nothing and finds whatever He wills.",u:7},
+  {n:65,a:"الْمَاجِدُ",t:"Al-Maajid",e:"The Illustrious & Noble",b:"মহান ও মর্যাদাবান",r:"The One of supreme nobility, generosity, and radiant glory.",u:7},
+  {n:66,a:"الْوَاحِدُ",t:"Al-Wahid",e:"The One",b:"এক ও অদ্বিতীয়",r:"The Singular in essence and attributes, having no partner or equal.",u:7},
+  {n:67,a:"الْأَحَدُ",t:"Al-Ahad",e:"The Indivisible One",b:"একক ও অতুলনীয়",r:"The Uniquely One, utterly incomparable and indivisible.",u:7},
+  {n:68,a:"الصَّمَدُ",t:"As-Samad",e:"The Eternal Refuge",b:"অমুখাপেক্ষী ও চিরন্তন আশ্রয়",r:"The Self-Sufficient Master to whom all creation turns in every need.",u:7},
+  {n:69,a:"الْقَادِرُ",t:"Al-Qadir",e:"The All-Capable",b:"সর্বশক্তিমান ও সক্ষম",r:"The One able to do all things with complete power and precision.",u:7},
+  {n:70,a:"الْمُقْتَدِرُ",t:"Al-Muqtadir",e:"The All-Determiner",b:"পূর্ণ ক্ষমতার অধিকারী",r:"The Omnipotent who executes His decree with absolute mastery.",u:7},
+  {n:71,a:"الْمُقَدِّمُ",t:"Al-Muqaddim",e:"The Expediter",b:"অগ্রগামীকারী",r:"The One who brings forward events, people, or blessings in perfect timing.",u:8},
+  {n:72,a:"الْمُؤَخِّرُ",t:"Al-Mu'akhkhir",e:"The Delayer",b:"বিলম্বকারী",r:"The One who postpones things wisely until their best appointed moment.",u:8},
+  {n:73,a:"الْأَوَّلُ",t:"Al-Awwal",e:"The First",b:"অনাদি ও সর্বপ্রথম",r:"The One who existed before everything else, with no beginning.",u:8},
+  {n:74,a:"الْآخِرُ",t:"Al-Akhir",e:"The Last",b:"অনন্ত ও সর্বশেষ",r:"The One who remains eternally after all creation passes away.",u:8},
+  {n:75,a:"الظَّاهِرُ",t:"Az-Zahir",e:"The Manifest",b:"প্রকাশ্য",r:"The Evident whose signs shine unmistakably across the universe.",u:8},
+  {n:76,a:"الْبَاطِنُ",t:"Al-Batin",e:"The Hidden",b:"অপ্রকাশ্য ও অন্তর্যামী",r:"The Intimately Near whose essence is veiled from mortal eyes.",u:8},
+  {n:77,a:"الْوَالِي",t:"Al-Wali",e:"The Governor",b:"একমাত্র শাসক ও পরিচালক",r:"The Sole Master who directs and manages all affairs of creation.",u:8},
+  {n:78,a:"الْمُتَعَالِي",t:"Al-Muta'ali",e:"The Most Exalted",b:"সর্বোচ্চ ও মহিমান্বিত",r:"The Transcendent, supremely above every human limitation or likeness.",u:8},
+  {n:79,a:"الْبَرُّ",t:"Al-Barr",e:"The Source of All Goodness",b:"সকল কল্যাণের উৎস",r:"The Utterly Kind and Beneficent whose favors overflow upon creation.",u:8},
+  {n:80,a:"التَّوَّابُ",t:"At-Tawwab",e:"The Accepter of Repentance",b:"তওবা কবুলকারী",r:"The One who continually turns toward His servants and welcomes their return.",u:8},
+  {n:81,a:"الْمُنْتَقِمُ",t:"Al-Muntaqim",e:"The Avenger",b:"ন্যায়সংগত প্রতিশোধ গ্রহণকারী",r:"The One who holds persistent oppressors justly accountable after warning.",u:9},
+  {n:82,a:"الْعَفُوُّ",t:"Al-Afuww",e:"The Pardoner",b:"মার্জনাকারী ও পাপমোচনকারী",r:"The One who completely wipes away sins as if they never occurred.",u:9},
+  {n:83,a:"الرَّؤُوفُ",t:"Ar-Ra'uf",e:"The Most Compassionate",b:"অতি স্নেহশীল ও করুণাময়",r:"The Tenderly Merciful who shields His servants from undue hardship.",u:9},
+  {n:84,a:"مَالِكُ الْمُلْكِ",t:"Malik-ul-Mulk",e:"Owner of All Sovereignty",b:"সকল রাজত্বের মালিক",r:"The Eternal Possessor of all kingdoms, granting and reclaiming rule at will.",u:9},
+  {n:85,a:"ذُو الْجَلَالِ وَالْإِكْرَامِ",t:"Dhul-Jalali wal-Ikram",e:"Lord of Majesty & Bounty",b:"মহিমা ও সম্মানের অধিকারী",r:"The Possessor of awe-inspiring greatness paired with boundless honor and grace.",u:9},
+  {n:86,a:"الْمُقْسِطُ",t:"Al-Muqsit",e:"The Equitable",b:"ন্যায়বিচারক ও সাম্যপ্রতিষ্ঠাকারী",r:"The Fair One who establishes perfect balance and defends the wronged.",u:9},
+  {n:87,a:"الْجَامِعُ",t:"Al-Jami'",e:"The Gatherer",b:"একত্রকারী",r:"The One who unites hearts, harmonizes opposites, and gathers all on Judgment Day.",u:9},
+  {n:88,a:"الْغَنِيُّ",t:"Al-Ghaniyy",e:"The Self-Sufficient",b:"অমুখাপেক্ষী ও ঐশ্বর্যবান",r:"The Completely Rich who needs nothing from anyone in existence.",u:9},
+  {n:89,a:"الْمُغْنِي",t:"Al-Mughni",e:"The Enricher",b:"সমৃদ্ধিদাতা",r:"The One who grants sufficiency, contentment, and wealth to whom He wills.",u:9},
+  {n:90,a:"الْمَانِعُ",t:"Al-Mani'",e:"The Preventer",b:"অনিষ্ট প্রতিরোধকারী",r:"The One who blocks harm and withholds what would not benefit His servant.",u:9},
+  {n:91,a:"الضَّارُّ",t:"Ad-Darr",e:"The Distresser",b:"পরীক্ষা ও ক্ষতির মালিক",r:"The One who alone permits trials or hardship as tests and purification.",u:10},
+  {n:92,a:"النَّافِعُ",t:"An-Nafi'",e:"The Propitious & Benefactor",b:"কল্যাণ ও উপকারদাতা",r:"The Sole Source of all true benefit, healing, and good in the world.",u:10},
+  {n:93,a:"النُّورُ",t:"An-Nur",e:"The Light",b:"আলো ও জ্যোতি",r:"The Illuminator of the heavens, the earth, and every guided heart.",u:10},
+  {n:94,a:"الْهَادِي",t:"Al-Hadi",e:"The Guide",b:"সঠিক পথপ্রদর্শক",r:"The One who directs every creature to its purpose and guides hearts to truth.",u:10},
+  {n:95,a:"الْبَدِيعُ",t:"Al-Badi'",e:"The Incomparable Originator",b:"অতুলনীয় সৃষ্টিকারী",r:"The Creator of wondrous, original beauty unlike anything before it.",u:10},
+  {n:96,a:"الْبَاقِي",t:"Al-Baqi",e:"The Everlasting",b:"চিরস্থায়ী ও অবিনশ্বর",r:"The Permanently Enduring who never fades, decays, or comes to an end.",u:10},
+  {n:97,a:"الْوَارِثُ",t:"Al-Warith",e:"The Ultimate Inheritor",b:"সকল কিছুর উত্তরাধিকারী",r:"The One to whom all possessions and creation return in the end.",u:10},
+  {n:98,a:"الرَّشِيدُ",t:"Ar-Rashid",e:"The Guide to the Right Path",b:"সুপথে পরিচালনাকারী",r:"The Unerringly Wise who directs affairs to their soundest outcome.",u:10},
+  {n:99,a:"الصَّبُورُ",t:"As-Sabur",e:"The Most Patient",b:"পরম ধৈর্যশীল",r:"The Timelessly Patient who never acts in haste and deals gently with humanity.",u:10}
+];
+
+/* Build 40 curriculum nodes (4 per unit: 3 bite-sized lessons + 1 Unit Mastery Checkpoint) */
+const NAME_LESSONS=[];
+NAME_UNITS.forEach(u=>{
+  const uNames=NAMES.filter(n=>n.u===u.id);
+  const chunks=uNames.length===10
+    ?[uNames.slice(0,3),uNames.slice(3,6),uNames.slice(6,10)]
+    :[uNames.slice(0,3),uNames.slice(3,6),uNames.slice(6,9)];
+  chunks.forEach((ch,i)=>{
+    NAME_LESSONS.push({
+      id:`u${u.id}-l${i+1}`,unitId:u.id,type:'lesson',
+      title:`Lesson ${i+1}`,titleBn:`পাঠ ${i+1}`,
+      range:`#${ch[0].n}–${ch[ch.length-1].n}: ${ch[0].t} – ${ch[ch.length-1].t}`,
+      nameIds:ch.map(c=>c.n)
+    });
+  });
+  NAME_LESSONS.push({
+    id:`u${u.id}-boss`,unitId:u.id,type:'checkpoint',
+    title:`Unit ${u.id} Mastery`,titleBn:`ইউনিট ${u.id} পরীক্ষা`,
+    range:`Checkpoint: #${uNames[0].n}–${uNames[uNames.length-1].n}`,
+    nameIds:uNames.map(c=>c.n)
+  });
+});
 
 const KEY='mithi_v1';
 const FSZ_STEPS=[0.85,1,1.2,1.4];
 const FSZ_LABELS=['S','M','L','XL'];
-let S=ls(),idx=0,flipped=false,read=new Set(),lang=S.lang||'en',dark=S.dark||false,fsz=S.fsz||1;
+const DEFAULT_NP={completed:{},mastery:{},lastNameDate:null,prefs:{zen:false,unlockAll:false,tashkeel:true,arabicHard:false,sfx:true}};
 
-function ls(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(!s)return fr();
-    const today=new Date().toDateString();
-    if(s.lastDate===today)return s;
-    const y=new Date(Date.now()-86400000).toDateString();
-    return{...s,streak:s.lastDate===y?s.streak:0,done:0,goal:false,lastDate:null};
-  }catch(e){return fr();}
+function normalizeState(raw){
+  const base=fr();
+  if(!raw||typeof raw!=='object')return base;
+  const npRaw=raw.np||{};
+  const np={
+    completed:npRaw.completed||{},
+    mastery:npRaw.mastery||{},
+    lastNameDate:npRaw.lastNameDate||null,
+    prefs:{...DEFAULT_NP.prefs,...(npRaw.prefs||{})}
+  };
+  const today=new Date().toDateString();
+  const y=new Date(Date.now()-86400000).toDateString();
+  const lastActive=raw.lastDate===today||np.lastNameDate===today
+    ?today
+    :(raw.lastDate===y||np.lastNameDate===y?y:null);
+  if(raw.lastDate===today)return{...base,...raw,np};
+  return{...base,...raw,np,streak:lastActive?raw.streak||0:0,done:0,goal:false,lastDate:null};
 }
-function fr(){return{points:0,streak:0,done:0,goal:false,lastDate:null,lang:'en',dark:false,fsz:1};}
-function sv(){S.lang=lang;S.dark=dark;localStorage.setItem(KEY,JSON.stringify(S));}
+function ls(){
+  try{return normalizeState(JSON.parse(localStorage.getItem(KEY)||'null'));}
+  catch(e){return fr();}
+}
+function fr(){return{points:0,streak:0,done:0,goal:false,lastDate:null,lang:'en',dark:false,fsz:1,np:JSON.parse(JSON.stringify(DEFAULT_NP))};}
+let S=ls(),idx=0,flipped=false,read=new Set(),lang=S.lang||'en',dark=S.dark||false,fsz=S.fsz||1;
+function sv(){S.lang=lang;S.dark=dark;S.fsz=fsz;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function isEO(d){return !d.a;}
+
+/* Helpers for Arabic diacritics, transliteration matching, audio & TTS */
+const TASHKEEL_RE=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]/g;
+function dispAr(ar){return S.np.prefs.tashkeel?ar:ar.replace(TASHKEEL_RE,'');}
+function meanOf(n){return lang==='bn'?n.b:n.e;}
+function shuffleArr(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;}
+function announce(msg){const el=document.getElementById('sr-announcer');if(!el)return;el.textContent='';requestAnimationFrame(()=>{el.textContent=msg;});}
+
+function normTr(s){
+  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/^(al|ar|as|ash|at|an|az|ad)[\s\-']+/i,'')
+    .replace(/['’`\-\s]/g,'').replace(/ee/g,'i').replace(/oo/g,'u').replace(/aa/g,'a').replace(/(.)\1+/g,'$1');
+}
+function matchTr(input,target){
+  const a=normTr(input),b=normTr(target);
+  if(!a)return false;if(a===b)return true;
+  if(b.length>=5&&Math.abs(a.length-b.length)<=1){
+    const m=a.length,n=b.length,dp=Array.from({length:m+1},(_,i)=>[i]);
+    for(let j=1;j<=n;j++)dp[0][j]=j;
+    for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    return dp[m][n]<=1;
+  }
+  return false;
+}
+
+let sfxCtx=null;
+function playSfx(type){
+  if(!S.np.prefs.sfx)return;
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    if(!sfxCtx)sfxCtx=new C();
+    if(sfxCtx.state==='suspended')sfxCtx.resume();
+    const now=sfxCtx.currentTime;
+    const tone=(f,st,dur,g,w='sine')=>{
+      const o=sfxCtx.createOscillator(),gn=sfxCtx.createGain();
+      o.type=w;o.frequency.setValueAtTime(f,st);
+      gn.gain.setValueAtTime(0.0001,st);gn.gain.exponentialRampToValueAtTime(g,st+0.015);gn.gain.exponentialRampToValueAtTime(0.0001,st+dur);
+      o.connect(gn);gn.connect(sfxCtx.destination);o.start(st);o.stop(st+dur+0.02);
+    };
+    if(type==='ok'){tone(523.25,now,0.13,0.11);tone(659.25,now+0.08,0.2,0.13);}
+    else if(type==='bad'){tone(220,now,0.15,0.1,'triangle');tone(180,now+0.1,0.2,0.1,'triangle');}
+    else if(type==='tap'){tone(440,now,0.05,0.045);}
+    else if(type==='win'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,now+i*0.09,0.28,0.12));}
+  }catch(e){}
+}
+
+let ttsVoices=[];
+function refreshVoices(){
+  if(!('speechSynthesis' in window))return;
+  ttsVoices=window.speechSynthesis.getVoices()||[];
+  const b=document.getElementById('ntts-badge');
+  if(b){const hasAr=ttsVoices.some(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));b.textContent=hasAr?'Arabic Voice':'Browser Speech';}
+}
+if('speechSynthesis' in window){refreshVoices();window.speechSynthesis.onvoiceschanged=refreshVoices;}
+function speakNameObj(n,rate=0.88){
+  if(!('speechSynthesis' in window)){announce(n.t);return;}
+  try{
+    window.speechSynthesis.cancel();
+    const vs=ttsVoices.length?ttsVoices:window.speechSynthesis.getVoices();
+    const arV=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+    const u=new SpeechSynthesisUtterance(arV?n.a:n.t);
+    u.lang=arV?arV.lang:'en-US';if(arV)u.voice=arV;u.rate=rate;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* Native <dialog closedby="any"> fallback + top-layer exit animation */
+let canDispTrans;
+function supportsDispTrans(){
+  if(canDispTrans!==undefined)return canDispTrans;
+  if(!window.CSS?.supports?.('transition-behavior','allow-discrete')||!document.body)return false;
+  const p=document.createElement('div');
+  p.style.cssText='transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(p);getComputedStyle(p).display;p.style.display='none';
+  canDispTrans=getComputedStyle(p).display==='block';p.remove();return canDispTrans;
+}
+function supportsTopExit(){return window.CSS?.supports?.('overlay','auto')&&supportsDispTrans();}
+async function closeDlg(dlg){
+  if(!dlg||!dlg.open)return;
+  if(!supportsTopExit()){
+    dlg.setAttribute('data-closing','');
+    const anims=dlg.getAnimations({subtree:true});
+    if(anims.length)await Promise.race([Promise.allSettled(anims.map(a=>a.finished)),new Promise(r=>setTimeout(r,500))]);
+    if(!dlg.hasAttribute('data-closing'))return;
+    dlg.removeAttribute('data-closing');
+  }
+  dlg.close();
+}
+function wireDlg(dlg){
+  if(!('closedBy' in HTMLDialogElement.prototype)){
+    dlg.addEventListener('click',e=>{
+      if(e.target!==dlg)return;
+      const r=dlg.getBoundingClientRect();
+      if(!(r.top<=e.clientY&&e.clientY<=r.top+r.height&&r.left<=e.clientX&&e.clientX<=r.left+r.width))closeDlg(dlg);
+    });
+  }
+  dlg.addEventListener('cancel',e=>{if(!supportsTopExit()){e.preventDefault();closeDlg(dlg);}});
+}
+const ndDlg=document.getElementById('nd-dialog'),gbDlg=document.getElementById('gb-dialog'),cfDlg=document.getElementById('cf-dialog');
+[ndDlg,gbDlg,cfDlg].forEach(wireDlg);
+
+let cfResolve=null;
+function askConfirm({title,msg,ok='Confirm',cancel='Cancel'}){
+  set('cf-title',title);set('cf-msg',msg);set('cf-ok',ok);set('cf-cancel',cancel);
+  cfDlg.showModal();
+  return new Promise(res=>{cfResolve=res;});
+}
+document.getElementById('cf-ok').addEventListener('click',()=>{closeDlg(cfDlg);if(cfResolve){cfResolve(true);cfResolve=null;}});
+document.getElementById('cf-cancel').addEventListener('click',()=>{closeDlg(cfDlg);if(cfResolve){cfResolve(false);cfResolve=null;}});
+cfDlg.addEventListener('close',()=>{if(cfResolve){cfResolve(false);cfResolve=null;}});
+
+/* Mastery & Unified XP helpers */
+function getNM(id){return S.np.mastery[id]||{l:0,due:0,seen:false,ok:0,bad:0};}
+function masteredCount(){return NAMES.filter(n=>getNM(n.n).l>=4).length;}
+function dueNames(){const now=Date.now();return NAMES.filter(n=>{const m=getNM(n.n);return m.seen&&m.l<5&&m.due<=now;});}
+function recNameAns(id,isOk){
+  const m={...getNM(id)};m.seen=true;
+  const hrs=[0,4,18,48,120,240],now=Date.now();
+  if(isOk){m.ok+=1;m.l=Math.min(5,m.l+1);m.due=now+hrs[m.l]*3600000;}
+  else{m.bad+=1;m.l=Math.max(1,m.l-1);m.due=now+2*3600000;}
+  S.np.mastery[id]=m;sv();
+}
+function awardNameXp(xp){
+  const today=new Date().toDateString();
+  const y=new Date(Date.now()-86400000).toDateString();
+  if(S.lastDate!==today&&S.np.lastNameDate!==today){
+    S.streak=(S.lastDate===y||S.np.lastNameDate===y)?(S.streak+1):1;
+  }
+  S.np.lastNameDate=today;
+  S.points+=xp;
+  sv();updHdr();
+}
 
 function applyTheme(){
   document.body.classList.toggle('dk',dark);
   const ic=dark?'☀':'🌙';
-  ['db1','db2'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=ic;});
+  ['db1','db2','db3','db4'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=ic;});
   const tl=document.getElementById('tli'),td=document.getElementById('tda');
   if(tl){tl.classList.toggle('act',!dark);td.classList.toggle('act',dark);}
 }
@@ -679,10 +1220,7 @@ function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
 function nameOrder(){
   return [...NAMES].sort((a,b)=>nameSort==='az'?a.t.localeCompare(b.t):a.n-b.n);
 }
-
-function currentName(){
-  return nameOrder()[nidx];
-}
+function currentName(){return nameOrder()[nidx];}
 
 function applyUI(){
   const t=TX[lang];
@@ -691,15 +1229,26 @@ function applyUI(){
   set('qtl',t.quests);set('q1t',t.q1);set('q2t',t.q2);set('q3t',t.q3);
   set('ft',t.masha);set('fs',t.goal);set('fhl',t.ret);set('fal',t.ragain);
   set('stt',t.stt);set('slt',t.sl);set('sth',t.sth);set('sfst',t.fsz);set('ob-btn',t.ob);
-  const natEl=document.getElementById('nat');if(natEl)natEl.textContent=lang==='bn'?'✦ শিখুন':'✦ Learn';
+  set('nat',t.nat);set('nasub',t.nasub);
+  set('nmode-path',t.mPath);set('nmode-drills',t.mDrills);set('nmode-card',t.mCards);set('nmode-list',t.mAll);
+  set('s99-hd',t.s99hd);set('s-zen-l',t.sZen);set('s-unl-l',t.sUnl);set('s-tsh-l',t.sTsh);set('s-ahd-l',t.sAhd);set('s-sfx-l',t.sSfx);
+  set('nfin-cont',t.contPath);set('nfin-home',t.ret);
+  set('dr-srs-t',t.drSrsT);set('dr-srs-d',t.drSrsD);set('dr-srs-b',t.drSrsB);
+  set('dr-seq-t',t.drSeqT);set('dr-seq-d',t.drSeqD);set('dr-seq-b',t.drSeqB);
+  set('dr-aud-t',t.drAudT);set('dr-aud-d',t.drAudD);set('dr-aud-b',t.drAudB);
+  set('dr-mat-t',t.drMatT);set('dr-mat-d',t.drMatD);set('dr-mat-b',t.drMatB);
+  set('drill-scope-lbl',t.scopeLbl);set('quilt-title',t.quiltTitle);set('quilt-legend',t.quiltLegend);
   const th=document.getElementById('th');if(th)th.textContent=flipped?t.mark:t.flip;
   const cth=document.getElementById('cth');if(cth)cth.textContent=t.tap;
   const te=document.getElementById('ten'),tb2=document.getElementById('tbn');
   if(te){te.classList.toggle('act',lang==='en');tb2.classList.toggle('act',lang==='bn');}
 }
 
-function showV(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('v-'+id).classList.add('on');}
-function updHdr(){set('h-str',S.streak);set('h-xp',S.points);}
+function showV(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('v-'+id).classList.add('on');window.scrollTo({top:0,behavior:'instant'});}
+function updHdr(){
+  set('h-str',S.streak);set('h-xp',S.points);
+  set('nh-xp',S.points);set('nh-mastered',masteredCount());
+}
 function updDash(){
   set('ds',S.streak);set('dx',S.points);
   set('dlv',Math.floor(S.points/500)+1);
@@ -708,6 +1257,9 @@ function updDash(){
   document.getElementById('arc').style.strokeDashoffset=182-(182*(done/tot));
   set('arct',done+'/'+tot);
   setQ('q1',S.done>0);setQ('q2',S.done>=10);setQ('q3',S.goal);
+  const mc=masteredCount();
+  set('dash-nmaster',mc+' / 99');
+  const df=document.getElementById('dash-nfill');if(df)df.style.width=Math.round((mc/99)*100)+'%';
   applyUI();
 }
 function setQ(id,done){
@@ -716,85 +1268,43 @@ function setQ(id,done){
   t.className='qt'+(done?' dn':'');
 }
 
+/* DAILY DUAS CARD ENGINE (Preserved intact) */
 function loadCard(i){
-  const d=D[i];
-  set('cn',i+1);
+  const d=D[i];set('cn',i+1);
   const car=document.getElementById('car'),ceo=document.getElementById('ceo');
   const csc=document.getElementById('csc'),cth=document.getElementById('cth');
   const ctr=document.getElementById('ctr'),cd1=document.getElementById('cd1');
   const cen=document.getElementById('cen'),cbn=document.getElementById('cbn');
   const show=(el,v)=>{el.style.display=v?'':'none';};
-
   if(isEO(d)){
-    /* English-only duas (24-29): no flip needed.
-       Show primary language on front face only. Tick unlocks immediately. */
-    show(car,false);show(csc,false);show(cth,false);
-    show(ctr,false);show(cd1,false);show(cen,false);show(cbn,false);
-    show(ceo,true);
-    ceo.textContent=lang==='bn'?d.b:d.e;
-    /* Do NOT flip — keep front face visible */
-    flipped=false;
-    document.getElementById('cfi').classList.remove('flipped');
-    unlock();
-  } else {
-    /* Arabic duas:
-       EN mode: front = Arabic, back = transliteration + English translation
-       BN mode: front = Arabic, back = transliteration + Bengali translation only */
-    show(ceo,false);show(car,true);show(csc,true);show(cth,true);
-    show(cd1,true);
-    car.textContent=d.a;csc.textContent=d.s;
-    cth.textContent=TX[lang].tap;
-    if(lang==='bn'){
-      /* Bengali mode: show Bengali transliteration + Bengali translation only */
-      show(ctr,true);ctr.textContent=d.bt;
-      show(cen,false);show(cbn,true);cbn.textContent=d.b;
-    } else {
-      /* English mode: show Latin transliteration + English translation only */
-      show(ctr,true);ctr.textContent=d.t;
-      show(cen,true);show(cbn,false);cen.textContent='"'+d.e+'"';
-    }
-    flipped=false;
-    document.getElementById('cfi').classList.remove('flipped');
-    lock();
+    show(car,false);show(csc,false);show(cth,false);show(ctr,false);show(cd1,false);show(cen,false);show(cbn,false);
+    show(ceo,true);ceo.textContent=lang==='bn'?d.b:d.e;
+    flipped=false;document.getElementById('cfi').classList.remove('flipped');unlock();
+  }else{
+    show(ceo,false);show(car,true);show(csc,true);show(cth,true);show(cd1,true);
+    car.textContent=d.a;csc.textContent=d.s;cth.textContent=TX[lang].tap;
+    if(lang==='bn'){show(ctr,true);ctr.textContent=d.bt;show(cen,false);show(cbn,true);cbn.textContent=d.b;}
+    else{show(ctr,true);ctr.textContent=d.t;show(cen,true);show(cbn,false);cen.textContent='"'+d.e+'"';}
+    flipped=false;document.getElementById('cfi').classList.remove('flipped');lock();
   }
   updDots();
 }
-
-function lock(){
-  document.getElementById('tb').disabled=true;
-  document.getElementById('ti').classList.add('lk');
-  document.getElementById('th').textContent=TX[lang].flip;
-}
-function unlock(){
-  document.getElementById('tb').disabled=false;
-  document.getElementById('ti').classList.remove('lk');
-  document.getElementById('th').textContent=TX[lang].mark;
-}
+function lock(){document.getElementById('tb').disabled=true;document.getElementById('ti').classList.add('lk');document.getElementById('th').textContent=TX[lang].flip;}
+function unlock(){document.getElementById('tb').disabled=false;document.getElementById('ti').classList.remove('lk');document.getElementById('th').textContent=TX[lang].mark;}
 function updDots(){
   const w=document.getElementById('dots');w.innerHTML='';
-  D.forEach((_,i)=>{
-    const el=document.createElement('div');
-    el.className='dot'+(i===idx?' cur':read.has(i)||i<S.done?' dn':'');
-    w.appendChild(el);
-  });
+  D.forEach((_,i)=>{const el=document.createElement('div');el.className='dot'+(i===idx?' cur':read.has(i)||i<S.done?' dn':'');w.appendChild(el);});
 }
-
-function doFlip(){
-  if(isEO(D[idx]))return;
-  flipped=!flipped;
-  document.getElementById('cfi').classList.toggle('flipped',flipped);
-  if(flipped)unlock();else document.getElementById('th').textContent=TX[lang].flip;
-}
-
-function markRead(){
-  read.add(idx);S.done=Math.max(S.done,read.size);sv();updHdr();
-  if(idx<D.length-1){idx++;setTimeout(()=>loadCard(idx),80);}else completeGoal();
-}
+function doFlip(){if(isEO(D[idx]))return;flipped=!flipped;document.getElementById('cfi').classList.toggle('flipped',flipped);if(flipped)unlock();else document.getElementById('th').textContent=TX[lang].flip;}
+function markRead(){read.add(idx);S.done=Math.max(S.done,read.size);sv();updHdr();if(idx<D.length-1){idx++;setTimeout(()=>loadCard(idx),80);}else completeGoal();}
 function completeGoal(){
   const today=new Date().toDateString();
-  if(S.lastDate!==today){S.points+=50;S.streak+=1;S.goal=true;S.lastDate=today;S.done=D.length;}
-  sv();set('fss',S.streak);set('fxp',S.points);
-  showV('fin');setTimeout(spawnConf,300);updHdr();applyUI();
+  if(S.lastDate!==today){
+    S.points+=50;
+    if(S.np.lastNameDate!==today)S.streak+=1;
+    S.goal=true;S.lastDate=today;S.done=D.length;
+  }
+  sv();set('fss',S.streak);set('fxp',S.points);showV('fin');setTimeout(spawnConf,300);updHdr();applyUI();
 }
 function spawnConf(){
   const cols=['#b8862a','#d4a843','#1a6b5a','#3ab99a','#f5e6c0','#e8c97a'];
@@ -808,36 +1318,59 @@ function spawnConf(){
 }
 
 function startRead(){idx=S.goal?0:Math.min(S.done,D.length-1);if(S.goal)read.clear();loadCard(idx);showV('read');}
-function goHome(){updDash();updHdr();showV('dash');}
+function goHome(){nSession=null;updDash();updHdr();showV('dash');}
 function selLang(l,el){document.querySelectorAll('.lopt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');lang=l;}
 function finishOnboard(){S.lang=lang;sv();applyUI();applyTheme();updHdr();updDash();showV('dash');}
-function openSett(){document.getElementById('sov').classList.add('on');}
+function openSett(){syncNamePrefsUi();document.getElementById('sov').classList.add('on');}
 function closeSett(){document.getElementById('sov').classList.remove('on');}
-function setLang(l){lang=l;S.lang=l;sv();applyUI();loadCard(idx);if(nidx!==undefined)loadNameCard(nidx);}
+function setLang(l){
+  lang=l;S.lang=l;sv();applyUI();loadCard(idx);
+  if(document.getElementById('v-names').classList.contains('on')){renderNameHub();}
+  else if(document.getElementById('v-nlesson').classList.contains('on')&&nSession){renderNameExercise();}
+}
 function setTheme(t){dark=t==='dark';S.dark=dark;sv();applyTheme();}
+
+function syncNamePrefsUi(){
+  const p=S.np.prefs;
+  document.getElementById('s-zen').checked=p.zen;
+  document.getElementById('s-unl').checked=p.unlockAll;
+  document.getElementById('s-tsh').checked=p.tashkeel;
+  document.getElementById('s-ahd').checked=p.arabicHard;
+  document.getElementById('s-sfx').checked=p.sfx;
+}
+function updNamePrefs(){
+  S.np.prefs.zen=document.getElementById('s-zen').checked;
+  S.np.prefs.unlockAll=document.getElementById('s-unl').checked;
+  S.np.prefs.tashkeel=document.getElementById('s-tsh').checked;
+  S.np.prefs.arabicHard=document.getElementById('s-ahd').checked;
+  S.np.prefs.sfx=document.getElementById('s-sfx').checked;
+  sv();
+  if(document.getElementById('v-names').classList.contains('on'))renderNameHub();
+  if(document.getElementById('v-nlesson').classList.contains('on')&&nSession)updLessonChrome();
+}
 
 function applyFontSize(){
   document.documentElement.style.setProperty('--fs-scale',fsz);
-  /* Grow card inner height proportionally so text never clips */
   const h=Math.round(320*Math.max(1,fsz));
   document.querySelectorAll('.cfi').forEach(el=>el.style.minHeight=h+'px');
-  /* Update label */
   const closest=FSZ_STEPS.reduce((a,b)=>Math.abs(b-fsz)<Math.abs(a-fsz)?b:a);
   const lbl=FSZ_LABELS[FSZ_STEPS.indexOf(closest)];
-  const el=document.getElementById('fslbl');if(el)el.textContent=lbl;
+  set('fslbl',lbl);
 }
 function fsStep(dir){
   const i=FSZ_STEPS.findIndex(v=>Math.abs(v-fsz)<0.01);
   const cur=i<0?1:i;
-  const ni=Math.max(0,Math.min(FSZ_STEPS.length-1,cur+dir));
-  fsz=FSZ_STEPS[ni];S.fsz=fsz;sv();applyFontSize();
+  fsz=FSZ_STEPS[Math.max(0,Math.min(FSZ_STEPS.length-1,cur+dir))];
+  S.fsz=fsz;sv();applyFontSize();
 }
 
-document.getElementById('db1').addEventListener('click',()=>{dark=!dark;S.dark=dark;sv();applyTheme();});
-document.getElementById('db2').addEventListener('click',()=>{dark=!dark;S.dark=dark;sv();applyTheme();});
-document.getElementById('db3').addEventListener('click',()=>{dark=!dark;S.dark=dark;sv();applyTheme();});
+['db1','db2','db3','db4'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('click',()=>{dark=!dark;S.dark=dark;sv();applyTheme();});
+});
 document.getElementById('sov').addEventListener('click',function(e){if(e.target===this)closeSett();});
 
+/* Daily Dua Swipe Gestures (Preserved) */
 let drag=false,sx=0,sy=0,dx2=0,dl=false,ih=false,lastT=0;
 const sc2=document.getElementById('sc');
 function onS(x,y){drag=true;sx=x;sy=y;dx2=0;dl=false;ih=false;sc2.style.transition='none';}
@@ -853,13 +1386,8 @@ function onM(x,y){
 function onE(){
   if(!drag)return;drag=false;sc2.style.transition='transform .3s ease';
   if(ih&&Math.abs(dx2)>70){
-    if(dx2>0){
-      if(idx<D.length-1){sc2.style.transform='translateX(120%) rotate(6deg)';setTimeout(()=>{sc2.style.transition='none';sc2.style.transform='';idx++;loadCard(idx);},250);}
-      else sc2.style.transform='';
-    }else{
-      if(idx>0){sc2.style.transform='translateX(-120%) rotate(-6deg)';setTimeout(()=>{sc2.style.transition='none';sc2.style.transform='';idx--;loadCard(idx);},250);}
-      else sc2.style.transform='';
-    }
+    if(dx2>0){if(idx<D.length-1){sc2.style.transform='translateX(120%) rotate(6deg)';setTimeout(()=>{sc2.style.transition='none';sc2.style.transform='';idx++;loadCard(idx);},250);}else sc2.style.transform='';}
+    else{if(idx>0){sc2.style.transform='translateX(-120%) rotate(-6deg)';setTimeout(()=>{sc2.style.transition='none';sc2.style.transform='';idx--;loadCard(idx);},250);}else sc2.style.transform='';}
   }else{sc2.style.transform='';if(!dl||Math.abs(dx2)<10)doFlip();}
   document.getElementById('swp').style.opacity='0';document.getElementById('swn').style.opacity='0';
 }
@@ -871,138 +1399,302 @@ sc2.addEventListener('touchmove',e=>{if(ih&&dl)e.preventDefault();onM(e.touches[
 sc2.addEventListener('touchend',e=>{lastT=Date.now();onE();});
 document.getElementById('tb').addEventListener('click',e=>{e.stopPropagation();if(!document.getElementById('tb').disabled)markRead();});
 
-/* Volume buttons → font size (Android Chrome; iOS blocks this) */
-window.addEventListener('keydown',e=>{
-  if(e.key==='AudioVolumeUp'||e.keyCode===175){e.preventDefault();fsStep(1);}
-  else if(e.key==='AudioVolumeDown'||e.keyCode===174){e.preventDefault();fsStep(-1);}
-});
+/* =========================================================================
+   99 NAMES DUOLINGO HUB, PATH, DRILLS, SWIPE CARDS & LESSON ENGINE
+   ========================================================================= */
+let nidx=0,nflipped=false,ndrag=false,nsx=0,nsy=0,ndx2=0,ndl=false,nih=false,nlastT=0,nameView='path',nameSort='orig';
+let nSession=null;
 
-/* 99 NAMES FUNCTIONS */
-let nidx=0,nflipped=false,nread=new Set(),ndrag=false,nsx=0,nsy=0,ndx2=0,ndl=false,nih=false,nlastT=0,nameView='card',nameSort='orig';
+function populateNameUnitSelects(){
+  const s1=document.getElementById('ndrill-scope');
+  const s2=document.getElementById('nunit-filter');
+  NAME_UNITS.forEach(u=>{
+    const o1=document.createElement('option');o1.value='unit-'+u.id;o1.textContent=`Unit ${u.id}: ${u.t}`;s1.appendChild(o1);
+    const o2=document.createElement('option');o2.value=String(u.id);o2.textContent=`Unit ${u.id} (${(u.id-1)*10+1}–${Math.min(99,u.id*10)})`;s2.appendChild(o2);
+  });
+}
+
+function nextNameLesson(){
+  for(const l of NAME_LESSONS)if(!S.np.completed[l.id])return l;
+  return NAME_LESSONS[NAME_LESSONS.length-1];
+}
+function isNameLessonOpen(i){
+  if(S.np.prefs.unlockAll||i===0)return true;
+  return Boolean(S.np.completed[NAME_LESSONS[i-1].id]);
+}
 
 function updateNameControls(){
-  const namesView=document.getElementById('v-names');
-  if(namesView){
-    namesView.classList.toggle('card-mode',nameView==='card');
-    namesView.classList.toggle('list-mode',nameView==='list');
+  const v=document.getElementById('v-names');
+  if(v){
+    v.classList.toggle('path-mode',nameView==='path');
+    v.classList.toggle('drills-mode',nameView==='drills');
+    v.classList.toggle('card-mode',nameView==='card');
+    v.classList.toggle('list-mode',nameView==='list');
   }
-  const cardBtn=document.getElementById('nmode-card');
-  const listBtn=document.getElementById('nmode-list');
-  if(cardBtn)cardBtn.classList.toggle('act',nameView==='card');
-  if(listBtn)listBtn.classList.toggle('act',nameView==='list');
-  const sortLabel=document.getElementById('nsort');
-  if(sortLabel)sortLabel.textContent='Sort: '+(nameSort==='az'?'A-Z':'Original');
+  ['path','drills','card','list'].forEach(m=>{
+    const b=document.getElementById('nmode-'+m);
+    if(b){b.classList.toggle('act',nameView===m);b.setAttribute('aria-selected',String(nameView===m));}
+  });
+  const sortBtn=document.getElementById('nsort');
+  if(sortBtn){
+    sortBtn.style.display=(nameView==='card'||nameView==='list')?'':'none';
+    sortBtn.textContent='Sort: '+(nameSort==='az'?'A-Z':'Original');
+  }
 }
 
 function setNameView(view){
   nameView=view;
   updateNameControls();
-  if(view==='list')renderNameList();
+  renderNameHub();
 }
 
 function toggleNameSort(){
-  const currentNumber=currentName().n;
+  const curN=currentName().n;
   nameSort=nameSort==='orig'?'az':'orig';
-  nidx=nameOrder().findIndex(item=>item.n===currentNumber);
+  nidx=nameOrder().findIndex(x=>x.n===curN);
   updateNameControls();
   if(nameView==='list')renderNameList();
   else loadNameCard(nidx);
 }
 
-function renderNameList(){
-  const list=document.getElementById('nlist');
-  if(!list)return;
-  const items=nameOrder();
-  list.innerHTML='';
-  set('nlistCount',items.length+' names');
-  set('nlistHint',nameSort==='az'?'Sorted A-Z by transliteration':'Original order');
-  items.forEach((name)=>{
-    const row=document.createElement('button');
-    row.type='button';
-    row.className='nitem';
-    row.innerHTML=`
-      <div class="nitem-top">
-        <span class="nitem-num"># ${name.n}</span>
-        ${nread.has(name.n)?'<span class="nitem-read">Read</span>':''}
-      </div>
-      <div class="nitem-ar">${name.a}</div>
-      <div class="nitem-tr">${name.t}</div>
-      <div class="nitem-mean ${lang==='bn'?'bn':''}">${lang==='bn'?name.b:name.e}</div>
+function renderNameHub(){
+  updHdr();
+  if(nameView==='path')renderNamePath();
+  else if(nameView==='drills')renderDrillsMeta();
+  else if(nameView==='card')loadNameCard(nidx);
+  else if(nameView==='list'){renderQuilt();renderNameList();}
+}
+
+function renderDrillsMeta(){
+  const due=dueNames();
+  const b=document.getElementById('ndrill-due-badge');
+  if(b)b.textContent=due.length>0?`${due.length} ${TX[lang].due}`:TX[lang].ready;
+}
+
+function renderNamePath(){
+  const nextL=nextNameLesson();
+  const due=dueNames();
+  const seenCount=NAMES.filter(n=>getNM(n.n).seen).length;
+  set('nq-next-title',lang==='bn'?`ইউনিট ${nextL.unitId} · ${nextL.titleBn}`:`Unit ${nextL.unitId} · ${nextL.title}`);
+  set('nq-next-sub',nextL.range);
+  set('nq-start-btn',S.np.completed[nextL.id]?TX[lang].practice:TX[lang].start);
+  set('nq-srs-title',TX[lang].drSrsT);
+  if(seenCount===0){
+    set('nq-srs-sub',lang==='bn'?'স্মার্ট রিভিউ শুরু করতে প্রথম পাঠ শেষ করুন।':'Complete Lesson 1 to build your review queue.');
+    set('nq-srs-btn',TX[lang].start);
+  }else if(due.length>0){
+    set('nq-srs-sub',lang==='bn'?`${due.length}টি নাম এখন রিভিউয়ের জন্য প্রস্তুত।`:`${due.length} names ready for review right now.`);
+    set('nq-srs-btn',`${TX[lang].review} (${due.length})`);
+  }else{
+    set('nq-srs-sub',lang==='bn'?`শেখা ${seenCount}টি নাম সতেজ আছে! অনুশীলন করুন।`:`All ${seenCount} learned names are fresh! Practice anytime.`);
+    set('nq-srs-btn',TX[lang].practice);
+  }
+
+  const wrap=document.getElementById('npath-units');
+  const offsets=[0,-42,42,0];
+  wrap.innerHTML=NAME_UNITS.map(u=>{
+    const uLessons=NAME_LESSONS.filter(l=>l.unitId===u.id);
+    const uNames=NAMES.filter(n=>n.u===u.id);
+    const mCnt=uNames.filter(n=>getNM(n.n).l>=4).length;
+    const pct=Math.round((mCnt/uNames.length)*100);
+    const nodes=uLessons.map((l,li)=>{
+      const gi=NAME_LESSONS.findIndex(x=>x.id===l.id);
+      const open=isNameLessonOpen(gi);
+      const doneCnt=S.np.completed[l.id]||0;
+      const isCur=l.id===nextL.id;
+      const isBoss=l.type==='checkpoint';
+      const cls=!open?'locked':isBoss?'boss':doneCnt>0?'done':'open';
+      const ico=!open?'🔒':isBoss?'🏆':doneCnt>0?'✓':'★';
+      return `
+        <div class="pnode-wrap">
+          <div class="pnode-shift" style="transform:translateX(${offsets[li%4]}px)">
+            ${isCur?`<div class="pnode-callout">${doneCnt>0?TX[lang].practice:TX[lang].start}</div>`:''}
+            <button type="button" class="pnode-btn ${cls}" data-nl-id="${l.id}" ${!open?'aria-disabled="true"':''}
+              aria-label="${l.title}: ${l.range}${!open?' (Locked)':''}">
+              <span aria-hidden="true">${ico}</span>
+              ${doneCnt>1?`<span class="pnode-count">×${doneCnt}</span>`:''}
+            </button>
+            <div class="pnode-lbl">
+              <div class="pnode-t">${lang==='bn'?l.titleBn:l.title}</div>
+              <div class="pnode-r">${l.range}</div>
+            </div>
+          </div>
+          ${li<uLessons.length-1?'<div class="pnode-line" aria-hidden="true"></div>':''}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <section class="u-card">
+        <div class="u-head ${u.tone==='gold'?'gold-tone':''}">
+          <div>
+            <div class="u-tag"><span>Unit ${u.id}</span><span>· ${mCnt}/${uNames.length} ${TX[lang].mastered}</span></div>
+            <div class="u-title">${lang==='bn'?u.bn:u.t}</div>
+            <div class="u-sub">${u.sub}</div>
+          </div>
+          <button type="button" class="u-gb" data-gb-u="${u.id}">📖 ${TX[lang].guidebook}</button>
+        </div>
+        <div class="u-bar"><div class="u-bar-fill" style="width:${pct}%"></div></div>
+        <div class="u-nodes">${nodes}</div>
+      </section>
     `;
-    row.addEventListener('click',()=>{
-      nameView='card';
-      nidx=nameOrder().findIndex(item=>item.n===name.n);
-      updateNameControls();
-      loadNameCard(nidx);
-      showV('names');
+  }).join('');
+
+  wrap.querySelectorAll('[data-nl-id]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.getAttribute('aria-disabled')==='true'){
+        playSfx('bad');
+        btn.classList.add('shake-once');setTimeout(()=>btn.classList.remove('shake-once'),300);
+        announce('Complete the previous lesson first, or enable Unlock All 10 Units in Settings.');
+        return;
+      }
+      const l=NAME_LESSONS.find(x=>x.id===btn.dataset.nlId);
+      if(l)startNameLesson({mode:'path',lesson:l});
     });
-    list.appendChild(row);
+  });
+  wrap.querySelectorAll('[data-gb-u]').forEach(btn=>{
+    btn.addEventListener('click',()=>openGuidebook(Number(btn.dataset.gbU)));
   });
 }
 
+function startNextNameLesson(){startNameLesson({mode:'path',lesson:nextNameLesson()});}
+
+/* Quilt + Searchable All 99 Directory */
+function renderQuilt(){
+  const q=document.getElementById('nquilt');if(!q)return;
+  q.innerHTML=NAMES.map(n=>{
+    const lvl=getNM(n.n).l;
+    return `<button type="button" class="qtile m${lvl}" data-qid="${n.n}" title="#${n.n} ${n.t} — ${meanOf(n)}" aria-label="Name ${n.n}: ${n.t}, level ${lvl} of 5">${n.n}</button>`;
+  }).join('');
+  q.querySelectorAll('[data-qid]').forEach(b=>b.addEventListener('click',()=>openNameModal(Number(b.dataset.qid))));
+}
+
+function renderNameList(){
+  const list=document.getElementById('nlist');if(!list)return;
+  const q=(document.getElementById('nsearch')?.value||'').trim().toLowerCase();
+  const uf=document.getElementById('nunit-filter')?.value||'all';
+  const items=nameOrder().filter(n=>{
+    if(uf!=='all'&&n.u!==Number(uf))return false;
+    if(!q)return true;
+    const plain=n.a.replace(TASHKEEL_RE,'');
+    return String(n.n)===q||n.t.toLowerCase().includes(q)||n.e.toLowerCase().includes(q)||n.b.includes(q)||n.a.includes(q)||plain.includes(q);
+  });
+  set('nlistCount',items.length+' / 99');
+  set('nlistHint',nameSort==='az'?'Sorted A-Z · Tap to study':'Tap any name to study or pronounce');
+  list.innerHTML=items.map(name=>{
+    const lvl=getNM(name.n).l;
+    const dots=Array.from({length:5},(_,i)=>`<span class="nitem-dot ${i<lvl?'on':''}"></span>`).join('');
+    return `
+      <button type="button" class="nitem" data-nid="${name.n}">
+        <div class="nitem-top">
+          <span class="nitem-num">#${name.n} · Unit ${name.u}</span>
+          <span class="nitem-dots" aria-label="Mastery ${lvl} of 5">${dots}</span>
+        </div>
+        <div class="nitem-ar" lang="ar" dir="rtl">${dispAr(name.a)}</div>
+        <div class="nitem-tr">${name.t}</div>
+        <div class="nitem-mean ${lang==='bn'?'bn':''}">${meanOf(name)}</div>
+      </button>
+    `;
+  }).join('')||`<div style="text-align:center;padding:28px 12px;font-size:13px;color:var(--ink3);">No matching names found.</div>`;
+  list.querySelectorAll('[data-nid]').forEach(b=>b.addEventListener('click',()=>openNameModal(Number(b.dataset.nid))));
+}
+document.getElementById('nsearch').addEventListener('input',renderNameList);
+document.getElementById('nunit-filter').addEventListener('change',renderNameList);
+
+/* Name Study Modal & Guidebook Modal */
+let modalNameId=1;
+function openNameModal(id){
+  modalNameId=id;
+  const n=NAMES.find(x=>x.n===id);if(!n)return;
+  const m=getNM(n.n);
+  const lvls=['Not Started','Introduced','Learning','Familiar','Strong','Mastered'];
+  set('nd-tag',`#${n.n} of 99 · Unit ${n.u}`);
+  set('nd-ar',dispAr(n.a));
+  set('nd-title',n.t);
+  set('nd-en',n.e);
+  set('nd-bn',n.b);
+  set('nd-ref',n.r);
+  set('nd-mlbl',`${lvls[m.l]} (${m.l} / 5)`);
+  document.getElementById('nd-mdots').innerHTML=Array.from({length:5},(_,i)=>`<span class="nitem-dot ${i<m.l?'on':''}" style="width:9px;height:9px;"></span>`).join('');
+  document.getElementById('nd-prev').disabled=n.n<=1;
+  document.getElementById('nd-next').disabled=n.n>=99;
+  if(!ndDlg.open)ndDlg.showModal();
+}
+document.getElementById('nd-close').addEventListener('click',()=>closeDlg(ndDlg));
+document.getElementById('nd-speak').addEventListener('click',()=>{const n=NAMES.find(x=>x.n===modalNameId);if(n)speakNameObj(n);});
+document.getElementById('nd-prev').addEventListener('click',()=>{if(modalNameId>1)openNameModal(modalNameId-1);});
+document.getElementById('nd-next').addEventListener('click',()=>{if(modalNameId<99)openNameModal(modalNameId+1);});
+document.getElementById('nd-practice').addEventListener('click',()=>{
+  const n=NAMES.find(x=>x.n===modalNameId);closeDlg(ndDlg);
+  if(n){const l=NAME_LESSONS.find(x=>x.type==='lesson'&&x.nameIds.includes(n.n))||NAME_LESSONS[0];startNameLesson({mode:'path',lesson:l});}
+});
+
+function openGuidebook(uid){
+  const u=NAME_UNITS.find(x=>x.id===uid);if(!u)return;
+  const items=NAMES.filter(n=>n.u===uid);
+  set('gb-tag',`Unit ${u.id} ${TX[lang].guidebook} · ${items.length} Names`);
+  set('gb-title',lang==='bn'?u.bn:u.t);
+  const body=document.getElementById('gb-list');
+  body.innerHTML=items.map(n=>`
+    <div style="padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="min-width:0;">
+        <div style="font-size:13px;font-weight:700;color:var(--ink);">#${n.n} ${n.t} <span style="color:var(--teal);font-weight:600;">— ${meanOf(n)}</span></div>
+        <div style="font-size:11.5px;color:var(--ink3);margin-top:3px;line-height:1.45;">${n.r}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span lang="ar" dir="rtl" style="font-family:'Amiri',serif;font-size:22px;color:var(--ink);">${dispAr(n.a)}</span>
+        <button type="button" class="nbtn-ghost" data-gb-sp="${n.n}" aria-label="Pronounce ${n.t}" style="padding:6px 9px;min-height:34px;">🔊</button>
+      </div>
+    </div>
+  `).join('');
+  body.querySelectorAll('[data-gb-sp]').forEach(b=>b.addEventListener('click',()=>{
+    const n=NAMES.find(x=>x.n===Number(b.dataset.gbSp));if(n)speakNameObj(n);
+  }));
+  gbDlg.showModal();
+}
+document.getElementById('gb-close').addEventListener('click',()=>closeDlg(gbDlg));
+
+/* Preserved Swipe Card View inside #v-names */
 function loadNameCard(i){
-  const n=currentName();
-  set('ncn',i+1);
-  const nnum=document.getElementById('nnum'),narab=document.getElementById('narab');
-  const ntrans=document.getElementById('ntrans'),nmean=document.getElementById('nmean');
-  
-  nnum.textContent='# '+n.n;
-  narab.textContent=n.a;
-  ntrans.textContent=n.t;
-  nmean.textContent=lang==='bn'?n.b:n.e;
-  
+  const n=currentName();if(!n)return;
+  set('nnum',`#${n.n} · Unit ${n.u}`);
+  set('narab',dispAr(n.a));
+  set('ntrans',S.np.prefs.arabicHard?'':n.t);
+  set('nmean',meanOf(n));
+  set('nref',n.r);
+  set('nth',TX[lang].tap);
   nflipped=false;
   document.getElementById('ncfi').classList.remove('flipped');
   updateNameDots();
   lockName();
 }
-
 function updateNameDots(){
-  const total=nameOrder().length;
-  const current=nidx+1;
-  const seen=nread.size;
-  const fill=document.getElementById('nprogFill');
+  const total=nameOrder().length,current=nidx+1,fill=document.getElementById('nprogFill');
   const pct=Math.max(0,Math.min(100,(current/total)*100));
   if(fill)fill.style.width=pct+'%';
-  set('nprogLabel',nameSort==='az'?'A-Z Progress':'Reading Progress');
+  set('nprogLabel',nameSort==='az'?'A-Z Cards':'Swipe Cards');
   set('nprogPct',Math.round(pct)+'%');
-  set('nprogSeen',seen+' read');
-  set('nprogNow',current);
-  set('nprogTotal',total);
+  set('nprogSeen',`${masteredCount()} ${TX[lang].mastered}`);
+  set('nprogNow',current);set('nprogTotal',total);
 }
-
-function lockName(){
-  document.getElementById('ntb').disabled=true;
-  document.getElementById('nti').classList.add('lk');
-  const nth2=document.getElementById('nth2');if(nth2)nth2.textContent=lang==='bn'?'অর্থ দেখতে কার্ড উল্টান':'flip card to unlock';
-}
-
-function unlockName(){
-  document.getElementById('ntb').disabled=false;
-  document.getElementById('nti').classList.remove('lk');
-  const nth2=document.getElementById('nth2');if(nth2)nth2.textContent=lang==='bn'?'পড়া শেষ হলে টিক দিন':'tap to mark as read';
-}
-
-function doNameFlip(){
-  nflipped=!nflipped;
-  document.getElementById('ncfi').classList.toggle('flipped',nflipped);
-  if(nflipped)unlockName();else lockName();
-}
-
+function lockName(){document.getElementById('ntb').disabled=true;document.getElementById('nti').classList.add('lk');set('nth2',TX[lang].flip);}
+function unlockName(){document.getElementById('ntb').disabled=false;document.getElementById('nti').classList.remove('lk');set('nth2',TX[lang].mark);}
+function doNameFlip(){nflipped=!nflipped;document.getElementById('ncfi').classList.toggle('flipped',nflipped);if(nflipped)unlockName();else lockName();}
 function markNameRead(){
-  nread.add(currentName().n);
-  if(nidx<nameOrder().length-1){nidx++;setTimeout(()=>loadNameCard(nidx),80);}else goHome();
+  recNameAns(currentName().n,true);awardNameXp(2);playSfx('ok');
+  if(nidx<nameOrder().length-1){nidx++;setTimeout(()=>loadNameCard(nidx),80);}else setNameView('path');
 }
+document.getElementById('ncard-speak').addEventListener('click',e=>{e.stopPropagation();speakNameObj(currentName());});
 
-function showNames(){
-  nidx=0;nflipped=false;nread.clear();
-  nameView='card';
+function showNames(view='path'){
+  nameView=view;
   updateNameControls();
-  renderNameList();
-  loadNameCard(nidx);
+  renderNameHub();
   showV('names');
 }
+function returnFromNameLesson(){nSession=null;showNames('path');}
 
+/* Swipe gestures on #nc */
 function onNS(x,y){ndrag=true;nsx=x;nsy=y;ndx2=0;ndl=false;nih=false;document.getElementById('nc').style.transition='none';}
 function onNM(x,y){
   if(!ndrag)return;const dx=x-nsx,dy=y-nsy;
@@ -1017,27 +1709,508 @@ function onNE(){
   if(!ndrag)return;ndrag=false;document.getElementById('nc').style.transition='transform .3s ease';
   if(nameView!=='card'){document.getElementById('nc').style.transform='';return;}
   if(nih&&Math.abs(ndx2)>70){
-    if(ndx2>0){
-      if(nidx<nameOrder().length-1){document.getElementById('nc').style.transform='translateX(120%) rotate(6deg)';setTimeout(()=>{document.getElementById('nc').style.transition='none';document.getElementById('nc').style.transform='';nidx++;loadNameCard(nidx);},250);}
-      else document.getElementById('nc').style.transform='';
-    }else{
-      if(nidx>0){document.getElementById('nc').style.transform='translateX(-120%) rotate(-6deg)';setTimeout(()=>{document.getElementById('nc').style.transition='none';document.getElementById('nc').style.transform='';nidx--;loadNameCard(nidx);},250);}
-      else document.getElementById('nc').style.transform='';
-    }
+    if(ndx2>0){if(nidx<nameOrder().length-1){document.getElementById('nc').style.transform='translateX(120%) rotate(6deg)';setTimeout(()=>{document.getElementById('nc').style.transition='none';document.getElementById('nc').style.transform='';nidx++;loadNameCard(nidx);},250);}else document.getElementById('nc').style.transform='';}
+    else{if(nidx>0){document.getElementById('nc').style.transform='translateX(-120%) rotate(-6deg)';setTimeout(()=>{document.getElementById('nc').style.transition='none';document.getElementById('nc').style.transform='';nidx--;loadNameCard(nidx);},250);}else document.getElementById('nc').style.transform='';}
   }else{document.getElementById('nc').style.transform='';if(!ndl||Math.abs(ndx2)<10)doNameFlip();}
   document.getElementById('nswp').style.opacity='0';document.getElementById('nswn').style.opacity='0';
 }
-
 const nc=document.getElementById('nc');
-nc.addEventListener('mousedown',e=>{if(Date.now()-nlastT<500)return;if(document.getElementById('ntb').contains(e.target))return;onNS(e.clientX,e.clientY);});
+nc.addEventListener('mousedown',e=>{if(Date.now()-nlastT<500)return;if(e.target.closest('#ntb,#ncard-speak'))return;onNS(e.clientX,e.clientY);});
 window.addEventListener('mousemove',e=>{if(ndrag)onNM(e.clientX,e.clientY);});
 window.addEventListener('mouseup',()=>{if(Date.now()-nlastT<500)return;if(ndrag)onNE();});
-nc.addEventListener('touchstart',e=>{nlastT=Date.now();if(document.getElementById('ntb').contains(e.target))return;onNS(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+nc.addEventListener('touchstart',e=>{nlastT=Date.now();if(e.target.closest('#ntb,#ncard-speak'))return;onNS(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
 nc.addEventListener('touchmove',e=>{if(nih&&ndl)e.preventDefault();onNM(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
 nc.addEventListener('touchend',e=>{nlastT=Date.now();onNE();});
 document.getElementById('ntb').addEventListener('click',e=>{e.stopPropagation();if(!document.getElementById('ntb').disabled)markNameRead();});
 
-applyTheme();applyUI();applyFontSize();updateNameControls();renderNameList();
+/* =========================================================================
+   DUOLINGO LESSON ENGINE (6 Exercise Types + Missed Question Recycling)
+   ========================================================================= */
+function pickDist(target,count=3,pool=NAMES){
+  const same=pool.filter(x=>x.n!==target.n&&x.u===target.u);
+  const rest=pool.filter(x=>x.n!==target.n&&x.u!==target.u);
+  return [...shuffleArr(same),...shuffleArr(rest)].slice(0,count);
+}
+
+function buildLessonQueue(lesson){
+  const lNames=lesson.nameIds.map(id=>NAMES.find(x=>x.n===id));
+  const q=[];
+  if(lesson.type==='lesson'){
+    lNames.forEach(n=>{if(!getNM(n.n).seen)q.push({kind:'intro',name:n});});
+    shuffleArr(lNames).forEach(n=>q.push({kind:'ar-en',name:n,opts:shuffleArr([n,...pickDist(n,3)])}));
+    shuffleArr(lNames).slice(0,Math.min(3,lNames.length)).forEach(n=>q.push({kind:'en-ar',name:n,opts:shuffleArr([n,...pickDist(n,3)])}));
+    const mSet=lNames.length>=4?lNames.slice(0,4):[...lNames,...pickDist(lNames[0],1,NAMES.filter(x=>!lesson.nameIds.includes(x.n)))];
+    q.push({kind:'match',names:mSet});
+    q.push({kind:'seq',names:[...lNames].sort((a,b)=>a.n-b.n)});
+    q.push({kind:'type',name:lNames[Math.floor(Math.random()*lNames.length)]});
+  }else{
+    const sh=shuffleArr(lNames);
+    sh.slice(0,4).forEach(n=>q.push({kind:'ar-en',name:n,opts:shuffleArr([n,...pickDist(n,3)])}));
+    sh.slice(4,7).forEach(n=>q.push({kind:'en-ar',name:n,opts:shuffleArr([n,...pickDist(n,3)])}));
+    q.push({kind:'match',names:sh.slice(0,4)});
+    q.push({kind:'match',names:sh.slice(4,8)});
+    const st=Math.floor(Math.random()*Math.max(1,lNames.length-4));
+    q.push({kind:'seq',names:lNames.slice(st,st+4)});
+    sh.slice(7,9).forEach(n=>q.push({kind:'type',name:n}));
+  }
+  return q;
+}
+
+function getDrillPool(){
+  const sc=document.getElementById('ndrill-scope')?.value||'learned';
+  if(sc==='all')return NAMES;
+  if(sc.startsWith('unit-'))return NAMES.filter(n=>n.u===Number(sc.slice(5)));
+  const learned=NAMES.filter(n=>getNM(n.n).seen);
+  return learned.length>=4?learned:NAMES.slice(0,10);
+}
+
+function startNameDrill(type){
+  const pool=getDrillPool(),q=[];
+  let title='Practice';
+  if(type==='srs'){
+    title=TX[lang].drSrsT;
+    const sorted=[...pool].sort((a,b)=>(getNM(a.n).l-getNM(b.n).l)||(getNM(a.n).due-getNM(b.n).due));
+    const ch=sorted.slice(0,Math.min(8,sorted.length));
+    ch.slice(0,3).forEach(n=>q.push({kind:'ar-en',name:n,opts:shuffleArr([n,...pickDist(n,3)])}));
+    ch.slice(3,5).forEach(n=>q.push({kind:'en-ar',name:n,opts:shuffleArr([n,...pickDist(n,3)])}));
+    if(ch.length>=4)q.push({kind:'match',names:ch.slice(0,4)});
+    ch.slice(5,7).forEach(n=>q.push({kind:'type',name:n}));
+  }else if(type==='chain'){
+    title=TX[lang].drSeqT;
+    const ord=[...pool].sort((a,b)=>a.n-b.n),maxS=Math.max(0,ord.length-4),starts=new Set();
+    for(let k=0;k<20&&starts.size<4;k++)starts.add(Math.floor(Math.random()*(maxS+1)));
+    Array.from(starts).forEach(st=>{const sl=ord.slice(st,st+Math.min(4,ord.length-st));if(sl.length>=3)q.push({kind:'seq',names:sl});});
+    shuffleArr(ord.slice(0,-1)).slice(0,2).forEach(prev=>{
+      const nxt=NAMES.find(x=>x.n===prev.n+1);
+      if(nxt)q.push({kind:'next-ord',prev,name:nxt,opts:shuffleArr([nxt,...pickDist(nxt,3)])});
+    });
+  }else if(type==='audio'){
+    title=TX[lang].drAudT;
+    shuffleArr(pool).slice(0,Math.min(7,pool.length)).forEach(n=>q.push({kind:'listen',name:n,opts:shuffleArr([n,...pickDist(n,3)])}));
+  }else if(type==='match'){
+    title=TX[lang].drMatT;
+    const sh=shuffleArr(pool);
+    for(let r=0;r<3;r++){const sl=sh.slice(r*4,r*4+4);q.push({kind:'match',names:sl.length>=4?sl:shuffleArr(pool).slice(0,4)});}
+  }
+  startNameLesson({mode:'drill',title,queue:q.length?q:buildLessonQueue(NAME_LESSONS[0])});
+}
+
+function startNameLesson({mode,lesson=null,title='',queue=null}){
+  const q=queue||buildLessonQueue(lesson);
+  nSession={
+    mode,lesson,title:lesson?`Unit ${lesson.unitId} · ${lang==='bn'?lesson.titleBn:lesson.title}`:title,
+    q,idx:0,hearts:5,combo:0,maxCombo:0,okCnt:0,graded:0,
+    practiced:new Set(),phase:'ans',selId:null,ms:null,seqSel:[]
+  };
+  set('nl-header-title',nSession.title);
+  showV('nlesson');
+  renderNameExercise();
+}
+
+function updLessonChrome(){
+  if(!nSession)return;
+  const pct=Math.min(100,Math.round((nSession.idx/Math.max(1,nSession.q.length))*100));
+  document.getElementById('nl-prog-fill').style.width=pct+'%';
+  document.getElementById('nl-prog-wrap').setAttribute('aria-valuenow',String(pct));
+  set('nl-hearts-val',S.np.prefs.zen?'∞':String(nSession.hearts));
+  const cEl=document.getElementById('nl-combo');
+  if(nSession.combo>=2){cEl.style.display='';cEl.textContent=nSession.combo+'×';}else cEl.style.display='none';
+}
+
+function renderNameExercise(){
+  if(!nSession)return;
+  if(nSession.idx>=nSession.q.length){finishNameLesson();return;}
+  updLessonChrome();
+  const ex=nSession.q[nSession.idx];
+  nSession.phase='ans';nSession.selId=null;nSession.seqSel=[];
+  const st=document.getElementById('nl-stage'),ft=document.getElementById('nl-foot');
+  const fb=document.getElementById('nl-fb'),act=document.getElementById('nl-act-btn'),skp=document.getElementById('nl-skip-btn');
+  ft.className='nl-foot';skp.style.display='';
+  const retryTag=ex.retry?`<div class="nl-kicker gold" style="margin-bottom:4px;">↺ Previous Mistake · Try Again</div>`:'';
+
+  if(ex.kind==='intro'){
+    skp.style.display='none';act.disabled=false;act.textContent='Got It, Continue';
+    fb.innerHTML='Take a moment to absorb this Name, then press Enter.';
+    st.innerHTML=`
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="nl-kicker teal">New Name · #${ex.name.n} of 99</div>
+        <div class="nl-ar-big" lang="ar" dir="rtl">${dispAr(ex.name.a)}</div>
+        <div class="nl-tr-big">${ex.name.t}</div>
+        <div style="font-family:'Lora',serif;font-size:19px;font-weight:600;color:var(--ink);">${meanOf(ex.name)}</div>
+        <div class="nl-ref">${ex.name.r}</div>
+        <button type="button" class="nbtn-ghost" id="nl-spk">🔊 Pronounce</button>
+      </div>
+    `;
+    document.getElementById('nl-spk').addEventListener('click',()=>speakNameObj(ex.name));
+    const m=getNM(ex.name.n);if(!m.seen){S.np.mastery[ex.name.n]={...m,seen:true};sv();}
+    return;
+  }
+
+  if(ex.kind==='ar-en'){
+    act.disabled=true;act.textContent='Check';
+    fb.innerHTML='Choose the matching meaning (keys 1–4).';
+    st.innerHTML=`
+      <div>${retryTag}<div class="nl-kicker">Select the meaning</div>
+        <div class="nl-prompt-box" style="margin-top:10px;">
+          <div class="nl-ar-big" lang="ar" dir="rtl">${dispAr(ex.name.a)}</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="nl-tr-big">${ex.name.t}</span>
+            <span style="font-size:11px;color:var(--ink3);">(#${ex.name.n})</span>
+            <button type="button" class="card-audio-btn" id="nl-spk" style="margin-top:0;" aria-label="Pronounce ${ex.name.t}">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="nl-choices">
+        ${ex.opts.map((o,i)=>`
+          <button type="button" class="nl-choice" data-cid="${o.n}" data-k="${i+1}">
+            <span class="nl-key">${i+1}</span>
+            <span class="nl-choice-text ${lang==='bn'?'bn':''}">${meanOf(o)}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('nl-spk').addEventListener('click',()=>speakNameObj(ex.name));
+    bindChoices();return;
+  }
+
+  if(ex.kind==='en-ar'||ex.kind==='next-ord'){
+    act.disabled=true;act.textContent='Check';
+    const isNxt=ex.kind==='next-ord';
+    fb.innerHTML=isNxt?'Pick the Name that immediately follows in order.':'Choose the matching Arabic Name of Allah.';
+    const head=isNxt
+      ?`<div class="nl-kicker gold">Sequential Recall</div>
+        <div class="nl-prompt-title">Which Name comes right after #${ex.prev.n}?</div>
+        <div class="nl-prompt-box" style="margin-top:10px;flex-direction:row;justify-content:center;gap:14px;">
+          <div><div class="nl-ar-big" style="font-size:30px;" lang="ar" dir="rtl">${dispAr(ex.prev.a)}</div><div style="font-size:12px;color:var(--ink3);">#${ex.prev.n} ${ex.prev.t}</div></div>
+          <span style="font-size:20px;color:var(--teal);font-weight:700;">→</span>
+          <div style="padding:8px 14px;border-radius:12px;border:2px dashed var(--teal);color:var(--teal);font-weight:700;">#${ex.name.n} ?</div>
+        </div>`
+      :`<div class="nl-kicker">Select the Arabic Name</div>
+        <div class="nl-prompt-title">“${meanOf(ex.name)}”</div>
+        <div class="nl-ref" style="margin:6px 0 0;">${ex.name.r}</div>`;
+    st.innerHTML=`
+      <div>${retryTag}${head}</div>
+      <div class="nl-choices">
+        ${ex.opts.map((o,i)=>`
+          <button type="button" class="nl-choice" data-cid="${o.n}" data-k="${i+1}" style="justify-content:space-between;">
+            <span class="nl-key">${i+1}</span>
+            <div style="flex:1;text-align:right;">
+              <div class="nl-choice-ar" lang="ar" dir="rtl">${dispAr(o.a)}</div>
+              ${S.np.prefs.arabicHard?'':`<div style="font-size:11.5px;color:var(--ink3);font-weight:600;">${o.t}</div>`}
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    bindChoices();return;
+  }
+
+  if(ex.kind==='listen'){
+    act.disabled=true;act.textContent='Check';
+    fb.innerHTML='Listen and select the matching Name.';
+    st.innerHTML=`
+      <div>${retryTag}<div class="nl-kicker teal">Listening Exercise</div>
+        <div class="nl-prompt-title">What Name did you hear?</div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
+          <button type="button" class="nbtn-teal btn-3d" id="nl-play">🔊 Play Audio</button>
+          <button type="button" class="nbtn-ghost" id="nl-slow">0.7× Slow</button>
+        </div>
+        <div style="text-align:center;margin-top:8px;">
+          <button type="button" id="nl-peek" style="background:none;border:none;color:var(--ink3);font-size:11px;text-decoration:underline;cursor:pointer;">Show Arabic script</button>
+          <div id="nl-peek-ar" style="display:none;margin-top:6px;" class="nl-ar-big" lang="ar" dir="rtl">${dispAr(ex.name.a)}</div>
+        </div>
+      </div>
+      <div class="nl-choices">
+        ${ex.opts.map((o,i)=>`
+          <button type="button" class="nl-choice" data-cid="${o.n}" data-k="${i+1}">
+            <span class="nl-key">${i+1}</span>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:700;">${o.t}</div><div style="font-size:11.5px;color:var(--ink3);">${meanOf(o)}</div></div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('nl-play').addEventListener('click',()=>speakNameObj(ex.name,0.9));
+    document.getElementById('nl-slow').addEventListener('click',()=>speakNameObj(ex.name,0.65));
+    document.getElementById('nl-peek').addEventListener('click',()=>{document.getElementById('nl-peek-ar').style.display='block';});
+    bindChoices();setTimeout(()=>speakNameObj(ex.name,0.9),140);return;
+  }
+
+  if(ex.kind==='match'){
+    skp.style.display='none';act.disabled=true;act.textContent='Continue';
+    fb.innerHTML='Tap an Arabic name on the left, then its matching meaning on the right.';
+    nSession.ms={left:shuffleArr(ex.names),right:shuffleArr(ex.names),selL:null,selR:null,done:new Set(),err:0};
+    renderMatchEx(ex,retryTag);return;
+  }
+
+  if(ex.kind==='seq'){
+    act.disabled=true;act.textContent='Check Order';
+    fb.innerHTML=`Tap names in canonical order (#${ex.names[0].n} → #${ex.names[ex.names.length-1].n}).`;
+    ex.bank=shuffleArr(ex.names);
+    renderSeqEx(ex,retryTag);return;
+  }
+
+  if(ex.kind==='type'){
+    act.disabled=true;act.textContent='Check';
+    fb.innerHTML='Spelling is forgiving (hyphens and “Al-” are optional).';
+    st.innerHTML=`
+      <div>${retryTag}<div class="nl-kicker">Active Recall</div>
+        <div class="nl-prompt-title">Type the transliteration of this Name</div>
+        <div class="nl-prompt-box" style="margin-top:10px;">
+          <div class="nl-ar-big" lang="ar" dir="rtl">${dispAr(ex.name.a)}</div>
+          <div style="font-size:14px;font-weight:600;color:var(--teal);">${meanOf(ex.name)}</div>
+          <div style="font-size:11px;color:var(--ink3);">Name #${ex.name.n} of 99</div>
+        </div>
+      </div>
+      <div>
+        <label for="nl-type-inp" class="visually-hidden">Type transliteration</label>
+        <input id="nl-type-inp" class="nl-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. Ar-Rahman or Rahman..." />
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+          <button type="button" id="nl-hint-btn" style="background:none;border:none;color:var(--teal);font-size:12px;font-weight:600;cursor:pointer;">Show first-letter hint</button>
+          <span id="nl-hint-txt" style="font-size:12px;color:var(--ink3);font-weight:600;"></span>
+        </div>
+      </div>
+    `;
+    const inp=document.getElementById('nl-type-inp');inp.focus();
+    inp.addEventListener('input',()=>{act.disabled=inp.value.trim().length===0;});
+    document.getElementById('nl-hint-btn').addEventListener('click',()=>{
+      set('nl-hint-txt','Starts with: '+ex.name.t.slice(0,Math.min(5,ex.name.t.length))+'…');
+    });
+  }
+}
+
+function bindChoices(){
+  const btns=Array.from(document.querySelectorAll('.nl-choice'));
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(!nSession||nSession.phase!=='ans')return;
+    playSfx('tap');nSession.selId=Number(b.dataset.cid);
+    btns.forEach(x=>x.classList.toggle('sel',Number(x.dataset.cid)===nSession.selId));
+    document.getElementById('nl-act-btn').disabled=false;
+  }));
+}
+
+function renderMatchEx(ex,retryTag=''){
+  const ms=nSession.ms,st=document.getElementById('nl-stage');
+  st.innerHTML=`
+    <div>${retryTag}<div class="nl-kicker">Tap the Matching Pairs</div>
+      <div class="nl-prompt-title">Match each Name with its meaning</div>
+    </div>
+    <div class="nl-match-grid">
+      <div class="nl-match-col">
+        ${ms.left.map(x=>{
+          const m=ms.done.has(x.n),s=ms.selL===x.n;
+          return `<button type="button" class="nl-mbtn ${m?'matched':s?'sel':''}" data-ml="${x.n}" ${m?'disabled':''}>
+            <div style="font-family:'Amiri',serif;font-size:21px;line-height:1.4;" lang="ar" dir="rtl">${dispAr(x.a)}</div>
+            ${S.np.prefs.arabicHard?'':`<div style="font-size:11px;color:var(--ink3);font-weight:600;">${x.t}</div>`}
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="nl-match-col">
+        ${ms.right.map(x=>{
+          const m=ms.done.has(x.n),s=ms.selR===x.n;
+          return `<button type="button" class="nl-mbtn ${m?'matched':s?'sel':''}" data-mr="${x.n}" ${m?'disabled':''}>
+            <div style="font-size:12px;font-weight:600;line-height:1.35;" class="${lang==='bn'?'bn':''}">${meanOf(x)}</div>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  const checkPair=()=>{
+    if(ms.selL===null||ms.selR===null)return;
+    const l=ms.selL,r=ms.selR;
+    if(l===r){
+      playSfx('ok');ms.done.add(l);ms.selL=null;ms.selR=null;
+      nSession.practiced.add(l);recNameAns(l,true);renderMatchEx(ex);
+      if(ms.done.size===ex.names.length){
+        nSession.phase='fb';nSession.graded++;nSession.okCnt++;nSession.combo++;nSession.maxCombo=Math.max(nSession.maxCombo,nSession.combo);
+        updLessonChrome();
+        document.getElementById('nl-foot').className='nl-foot ok';
+        document.getElementById('nl-fb').innerHTML='<strong>MashaAllah! All pairs matched.</strong>';
+        const act=document.getElementById('nl-act-btn');act.disabled=false;act.textContent='Continue';
+      }
+    }else{
+      playSfx('bad');ms.err++;recNameAns(l,false);
+      if(!S.np.prefs.zen&&ms.err%2===1)loseNameHeart();
+      const lb=st.querySelector(`[data-ml="${l}"]`),rb=st.querySelector(`[data-mr="${r}"]`);
+      [lb,rb].forEach(el=>{if(el){el.classList.add('err','shake-once');}});
+      ms.selL=null;ms.selR=null;
+      setTimeout(()=>{if(nSession&&nSession.q[nSession.idx]===ex&&nSession.phase==='ans')renderMatchEx(ex);},360);
+    }
+  };
+  st.querySelectorAll('[data-ml]').forEach(b=>b.addEventListener('click',()=>{playSfx('tap');ms.selL=Number(b.dataset.ml);if(ms.selR!==null)checkPair();else renderMatchEx(ex);}));
+  st.querySelectorAll('[data-mr]').forEach(b=>b.addEventListener('click',()=>{playSfx('tap');ms.selR=Number(b.dataset.mr);if(ms.selL!==null)checkPair();else renderMatchEx(ex);}));
+}
+
+function renderSeqEx(ex,retryTag=''){
+  const st=document.getElementById('nl-stage'),sN=ex.names[0].n,eN=ex.names[ex.names.length-1].n;
+  st.innerHTML=`
+    <div>${retryTag}<div class="nl-kicker gold">Memorization Chain</div>
+      <div class="nl-prompt-title">Arrange Names #${sN} to #${eN} in order</div>
+    </div>
+    <div class="nl-seq-slots">
+      ${nSession.seqSel.length===0
+        ?`<span style="font-size:12px;color:var(--ink3);">Tap the tiles below in sequence (#${sN} first)…</span>`
+        :nSession.seqSel.map((id,i)=>{const n=NAMES.find(x=>x.n===id);return `
+          <button type="button" class="nl-chip placed" data-rm="${id}">
+            <span style="font-size:11px;font-weight:700;color:var(--teal);">#${sN+i}</span>
+            <span style="font-family:'Amiri',serif;font-size:19px;" lang="ar" dir="rtl">${dispAr(n.a)}</span>
+            <span style="font-size:11.5px;font-weight:600;">${n.t}</span>
+          </button>`;}).join('')}
+    </div>
+    <div class="nl-seq-bank">
+      ${ex.bank.map(n=>{
+        const used=nSession.seqSel.includes(n.n);
+        return `<button type="button" class="nl-chip" data-pk="${n.n}" ${used?'disabled':''}>
+          <div style="font-family:'Amiri',serif;font-size:20px;line-height:1.4;" lang="ar" dir="rtl">${dispAr(n.a)}</div>
+          <div style="font-size:11px;color:var(--ink3);font-weight:600;">${n.t}</div>
+        </button>`;
+      }).join('')}
+    </div>
+  `;
+  document.getElementById('nl-act-btn').disabled=nSession.seqSel.length!==ex.names.length;
+  st.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{if(nSession.phase!=='ans')return;playSfx('tap');nSession.seqSel.push(Number(b.dataset.pk));renderSeqEx(ex);}));
+  st.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{if(nSession.phase!=='ans')return;playSfx('tap');const id=Number(b.dataset.rm);nSession.seqSel=nSession.seqSel.filter(x=>x!==id);renderSeqEx(ex);}));
+}
+
+async function loseNameHeart(){
+  if(!nSession||S.np.prefs.zen)return;
+  nSession.hearts=Math.max(0,nSession.hearts-1);
+  updLessonChrome();
+  if(nSession.hearts===0){
+    const act=document.getElementById('nl-act-btn');if(act)act.disabled=true;
+    const refill=await askConfirm({
+      title:'Out of Hearts!',
+      msg:'Every mistake strengthens memorization. Refill your 5 hearts or switch to Zen Mode (unlimited hearts) to continue.',
+      ok:'Refill 5 Hearts',cancel:'Enable Zen Mode'
+    });
+    if(!nSession)return;
+    if(refill)nSession.hearts=5;
+    else{S.np.prefs.zen=true;sv();}
+    if(act)act.disabled=false;
+    updLessonChrome();
+  }
+}
+
+function showExFeedback(isOk,ex,detail=''){
+  nSession.phase='fb';
+  const ft=document.getElementById('nl-foot'),fb=document.getElementById('nl-fb'),act=document.getElementById('nl-act-btn');
+  document.getElementById('nl-skip-btn').style.display='none';
+  act.disabled=false;act.textContent='Continue';
+  if(isOk){
+    playSfx('ok');nSession.combo++;nSession.maxCombo=Math.max(nSession.maxCombo,nSession.combo);nSession.okCnt++;
+    ft.className='nl-foot ok';
+    const note=detail||(ex.name?`${ex.name.t} — ${meanOf(ex.name)}`:'');
+    fb.innerHTML=`<strong>MashaAllah! Correct.</strong>${note}`;
+    announce('Correct. '+note);
+  }else{
+    playSfx('bad');nSession.combo=0;loseNameHeart();
+    ft.className='nl-foot bad';
+    const sol=detail||(ex.name?`${ex.name.t} (${ex.name.a}) — ${meanOf(ex.name)}`:'');
+    fb.innerHTML=`<strong>Not quite — we’ll review this again!</strong>Correct: ${sol}`;
+    announce('Incorrect. Correct answer: '+sol);
+    if(!ex.retry)nSession.q.push({...ex,retry:true});
+  }
+  updLessonChrome();
+}
+
+function handleNameAct(){
+  if(!nSession)return;
+  const ex=nSession.q[nSession.idx];
+  if(ex.kind==='intro'){playSfx('tap');nSession.practiced.add(ex.name.n);nSession.idx++;renderNameExercise();return;}
+  if(nSession.phase==='fb'){nSession.idx++;renderNameExercise();return;}
+
+  if(ex.kind==='ar-en'||ex.kind==='en-ar'||ex.kind==='listen'||ex.kind==='next-ord'){
+    if(nSession.selId===null)return;
+    const ok=nSession.selId===ex.name.n;
+    nSession.graded++;nSession.practiced.add(ex.name.n);recNameAns(ex.name.n,ok);
+    document.querySelectorAll('.nl-choice').forEach(b=>{
+      const id=Number(b.dataset.cid);b.disabled=true;
+      if(id===ex.name.n)b.classList.add('right');
+      else if(id===nSession.selId&&!ok)b.classList.add('wrong');
+    });
+    showExFeedback(ok,ex);return;
+  }
+  if(ex.kind==='seq'){
+    const ok=ex.names.every((n,i)=>nSession.seqSel[i]===n.n);
+    nSession.graded++;ex.names.forEach(n=>{nSession.practiced.add(n.n);recNameAns(n.n,ok);});
+    showExFeedback(ok,ex,ex.names.map(n=>`#${n.n} ${n.t}`).join(' → '));return;
+  }
+  if(ex.kind==='type'){
+    const inp=document.getElementById('nl-type-inp'),v=inp?inp.value.trim():'';if(!v)return;
+    const ok=matchTr(v,ex.name.t);
+    nSession.graded++;nSession.practiced.add(ex.name.n);recNameAns(ex.name.n,ok);
+    if(inp)inp.disabled=true;
+    showExFeedback(ok,ex);
+  }
+}
+
+function handleNameSkip(){
+  if(!nSession||nSession.phase!=='ans')return;
+  const ex=nSession.q[nSession.idx];
+  if(ex.kind==='intro'||ex.kind==='match')return;
+  nSession.graded++;
+  if(ex.name){nSession.practiced.add(ex.name.n);recNameAns(ex.name.n,false);}
+  showExFeedback(false,ex,ex.kind==='seq'?ex.names.map(n=>`#${n.n} ${n.t}`).join(' → '):'');
+}
+
+function finishNameLesson(){
+  playSfx('win');
+  const acc=nSession.graded>0?Math.round((nSession.okCnt/nSession.graded)*100):100;
+  const xp=(nSession.lesson?.type==='checkpoint'?35:20)+(acc>=90?5:0)+Math.min(15,nSession.maxCombo*2);
+  if(nSession.lesson)S.np.completed[nSession.lesson.id]=(S.np.completed[nSession.lesson.id]||0)+1;
+  awardNameXp(xp);
+
+  set('nfin-title',TX[lang].masha);
+  set('nfin-sub',nSession.lesson?.type==='checkpoint'?`Unit ${nSession.lesson.unitId} Mastered`:'Lesson Complete');
+  set('nfin-xp',`+ ${xp} XP earned`);
+  set('nfin-acc',acc+'%');
+  set('nfin-combo',Math.max(1,nSession.maxCombo)+'×');
+  set('nfin-totxp',S.points);
+
+  const items=Array.from(nSession.practiced).map(id=>NAMES.find(x=>x.n===id)).filter(Boolean).sort((a,b)=>a.n-b.n);
+  document.getElementById('nfin-list').innerHTML=items.map(n=>`
+    <div class="nfin-row">
+      <div><strong>#${n.n} ${n.t}</strong> <span style="color:var(--ink3);">· ${meanOf(n)}</span></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span lang="ar" dir="rtl" style="font-family:'Amiri',serif;font-size:18px;">${dispAr(n.a)}</span>
+        <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--teal-l);color:var(--teal);">Lv ${getNM(n.n).l}</span>
+      </div>
+    </div>
+  `).join('');
+
+  showV('nfin');
+  setTimeout(spawnConf,250);
+  announce(`Lesson complete! Earned ${xp} XP.`);
+}
+
+document.getElementById('nl-act-btn').addEventListener('click',handleNameAct);
+document.getElementById('nl-skip-btn').addEventListener('click',handleNameSkip);
+document.getElementById('nl-exit-btn').addEventListener('click',async()=>{
+  if(nSession&&nSession.idx>0){
+    const ok=await askConfirm({title:'Leave lesson?',msg:'Your mastery progress so far is saved, but leaving early skips completion XP.',ok:'Leave',cancel:'Keep Learning'});
+    if(!ok)return;
+  }
+  returnFromNameLesson();
+});
+
+/* Keyboard shortcuts (Volume font-size + Lesson 1-4 / Enter) */
+window.addEventListener('keydown',e=>{
+  if(e.key==='AudioVolumeUp'||e.keyCode===175){e.preventDefault();fsStep(1);return;}
+  if(e.key==='AudioVolumeDown'||e.keyCode===174){e.preventDefault();fsStep(-1);return;}
+  if(ndDlg.open||gbDlg.open||cfDlg.open)return;
+  if(document.getElementById('v-nlesson').classList.contains('on')&&nSession){
+    const isInp=document.activeElement&&document.activeElement.tagName==='INPUT';
+    if(e.key==='Enter'){
+      const act=document.getElementById('nl-act-btn');
+      if(!act.disabled){e.preventDefault();handleNameAct();}
+    }else if(!isInp&&['1','2','3','4'].includes(e.key)&&nSession.phase==='ans'){
+      const c=document.querySelector(`.nl-choice[data-k="${e.key}"]`);
+      if(c){e.preventDefault();c.click();}
+    }
+  }
+});
+
+populateNameUnitSelects();
+applyTheme();applyUI();applyFontSize();updHdr();updDash();updateNameControls();
 </script>
 </body>
 </html>
